@@ -1,568 +1,1197 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Peixes da Região Turística Pantanal Paulista: espécies por bacia hidrográfica e informações de cada peixe." />
-    <meta name="theme-color" content="#163808" />
-    <title>Peixes | Pantanal Paulista</title>
+/* ==========================================================================
+   JAVASCRIPT.JS - COMPORTAMENTOS DO SITE
+   1) Cabeçalho e menu   2) Carrossel de eventos (eventos.json)
+   3) Filtro de cidades  4) Ano do rodapé
+   5) Contatos (dados.json)   6) Detalhes das cidades (cidades.json)
+   7) Peixes (peixes.json)    8) Painel administrativo
+   ========================================================================== */
 
-    <link rel="icon" href="img/logo.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded" rel="stylesheet" />
-    <!-- style.css: base do site e cabeçalho. peixes.css: página de peixes e rodapé (carregado depois). -->
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="peixes.css" />
+/* ===== CONFIGURAÇÃO ===== */
+// Arquivos (na raiz do repositório) com o conteúdo editável do site.
+const ARQUIVO_DADOS = "dados.json"; // contatos do rodapé
+const ARQUIVO_CIDADES = "cidades.json"; // conteúdo das cidades
+const ARQUIVO_EVENTOS = "eventos.json"; // eventos do carrossel
+const ARQUIVO_PEIXES = "peixes.json"; // bacias e espécies de peixes
+// Opcional: preencha "usuario/repositorio" para o painel já vir preenchido.
+const REPOSITORIO_PADRAO = "";
 
-    <script src="javaScript.js" defer></script>
-    <script src="peixes.js" defer></script>
-</head>
+/* ===== 1) CABEÇALHO E MENU ===== */
+(function () {
+    "use strict";
 
-<body>
-    <a class="link-salto" href="#conteudo-principal">Pular para o conteúdo principal</a>
+    const header = document.querySelector(".site-header");
+    if (!header) return;
 
-    <!-- CABEÇALHO / MENU (mantido da versão original) -->
-    <header class="site-header">
-        <div class="site-header__container site-header__container--interna">
-            <a class="site-header__brand" href="index.html" aria-label="Pantanal Paulista - início">
-                <img class="site-header__logo" src="img/logo.png" alt="" width="75" height="75" />
-                <div class="site-header__brand-text">
-                    <span class="site-header__brand-name">Pantanal Paulista</span>
-                    <span class="site-header__slogan">Sua viagem começa aqui!</span>
-                </div>
-            </a>
-            <a class="card-botao card-botao--icone" href="index.html" aria-label="Voltar ao Início">
-                <span class="material-symbols-rounded" aria-hidden="true">arrow_back</span> <span><span class="card-botao__prefixo">Voltar ao </span>Início</span>
-            </a>
-        </div>
-    </header>
+    function onScroll() {
+        header.classList.toggle("is-scrolled", window.scrollY > 16);
+    }
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
 
-    <main id="conteudo-principal">
-            <!-- ============ PEIXES (id="peixes") ============
-                 Bacias hidrográficas com as espécies de cada rio. Clicar em uma etiqueta leva
-                 ao cartão da espécie no guia (abaixo). Foto: coloque o arquivo em img/peixes/ com
-                 o mesmo id do cartão (ex.: img/peixes/dourado.jpg). Estilo: peixes.css, bloco "10. PÁGINA DE PEIXES". -->
-            <section class="secao-conteudo" id="peixes" aria-labelledby="titulo-peixes">
-                <h1 class="titulo-secao" id="titulo-peixes">PEIXES DA REGIÃO</h1>
-                <p class="peixes-intro">
-                    A Região Turística Pantanal Paulista é privilegiada por grandes rios de águas
-                    cristalinas. Confira o levantamento das espécies de peixes presentes em cada
-                    um dos nossos rios.
-                </p>
+    const toggle = header.querySelector(".menu-toggle");
+    const nav = document.getElementById("menu-principal");
 
-                <div class="peixes__conteudo">
-            <!-- ===== COMO É UMA BACIA =====
-                 <article class="bacia"> = um bloco com a foto/capa, o título, um texto e as
-                 etiquetas dos peixes (<ul class="bacia__etiquetas">). Cada etiqueta é um link
-                 (#id-do-peixe) que leva ao cartão da espécie mais abaixo.
-                 Cores, tamanhos e espaços: peixes.css, seção 10 (PÁGINA DE PEIXES). -->
-            <!-- BACIA: Rio Paraná e Rio Tietê -->
-            <article class="bacia">
-                <img class="bacia__capa" src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80" alt="" loading="lazy" />
-                <div class="bacia__corpo">
-                    <div class="bacia__cabecalho">
-                        <h2 class="bacia__titulo">
-                            <span class="material-symbols-rounded" aria-hidden="true">water</span>
-                            Rio Paraná e Rio Tietê
-                        </h2>
-                        <span class="bacia__contagem">13 espécies catalogadas</span>
-                    </div>
-                    <p class="bacia__texto">As principais bacias de navegação e pesca de grande porte da região concentram grande variedade de peixes nobres e de couro:</p>
-                    <ul class="bacia__etiquetas">
-                        <li><a class="etiqueta-peixe" href="#barbado"><span class="material-symbols-rounded" aria-hidden="true">set_meal</span>Barbado</a></li>
-                        <li><a class="etiqueta-peixe" href="#corvina"><span class="material-symbols-rounded" aria-hidden="true">set_meal</span>Corvina</a></li>
-                        <li><a class="etiqueta-peixe" href="#dourado"><span class="material-symbols-rounded" aria-hidden="true">set_meal</span>Dourado</a></li>
-                        <li><a class="etiqueta-peixe" href="#lambari"><span class="material-symbols-rounded" aria-hidden="true">set_meal</span>Lambaris</a></li>
-                        <li><a class="etiqueta-peixe" href="#pacu-caranha"><span class="material-symbols-rounded" aria-hidden="true">set_meal</span>Pacu Caranha</a></li>
-                        <li><a class="etiqueta-peixe" href="#pacu-prata"><span class="material-symbols-rounded" aria-hidden="true">set_meal</span>Pacu-Prata</a></li>
-                        <li><a class="etiqueta-peixe" href="#piapara"><span class="material-symbols-rounded" aria-hidden="true">set_meal</span>Piapara</a></li>
-                        <li><a class="etiqueta-peixe" href="#piau"><span class="material-symbols-rounded" aria-hidden="true">set_meal</span>Piau</a></li>
-                        <li><a class="etiqueta-peixe" href="#piracanjuba"><span class="material-symbols-rounded" aria-hidden="true">set_meal</span>Piracanjuba</a></li>
-                        <li><a class="etiqueta-peixe" href="#piranha"><span class="material-symbols-rounded" aria-hidden="true">set_meal</span>Piranha</a></li>
-                        <li><a class="etiqueta-peixe" href="#porquinho"><span class="material-symbols-rounded" aria-hidden="true">set_meal</span>Porquinho</a></li>
-                        <li><a class="etiqueta-peixe" href="#tucunare"><span class="material-symbols-rounded" aria-hidden="true">set_meal</span>Tucunaré</a></li>
-                        <li><a class="etiqueta-peixe" href="#traira"><span class="material-symbols-rounded" aria-hidden="true">set_meal</span>Traíra</a></li>
-                    </ul>
-                </div>
-            </article>
+    if (toggle && nav) {
+        const icon = toggle.querySelector(".menu-toggle__icon");
 
-            <!-- BACIA: Rio São José dos Dourados -->
-            <article class="bacia">
-                <img class="bacia__capa" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80" alt="" loading="lazy" />
-                <div class="bacia__corpo">
-                    <div class="bacia__cabecalho">
-                        <h2 class="bacia__titulo">
-                            <span class="material-symbols-rounded" aria-hidden="true">waves</span>
-                            Rio São José dos Dourados
-                        </h2>
-                        <span class="bacia__contagem">10 espécies catalogadas</span>
-                    </div>
-                    <p class="bacia__texto">Corredeiras límpidas e braços de rio perfeitos para a prática da pesca esportiva e ecoturismo:</p>
-                    <ul class="bacia__etiquetas">
-                        <li><a class="etiqueta-peixe" href="#corvina"><span class="material-symbols-rounded" aria-hidden="true">set_meal</span>Corvina</a></li>
-                        <li><a class="etiqueta-peixe" href="#dourado-cachorro"><span class="material-symbols-rounded" aria-hidden="true">set_meal</span>Dourado Cachorro</a></li>
-                        <li><a class="etiqueta-peixe" href="#lambari"><span class="material-symbols-rounded" aria-hidden="true">set_meal</span>Lambaris</a></li>
-                        <li><a class="etiqueta-peixe" href="#pacu-caranha"><span class="material-symbols-rounded" aria-hidden="true">set_meal</span>Pacu Caranha</a></li>
-                        <li><a class="etiqueta-peixe" href="#pacu-prata"><span class="material-symbols-rounded" aria-hidden="true">set_meal</span>Pacu Prata</a></li>
-                        <li><a class="etiqueta-peixe" href="#piau"><span class="material-symbols-rounded" aria-hidden="true">set_meal</span>Piau</a></li>
-                        <li><a class="etiqueta-peixe" href="#porquinho"><span class="material-symbols-rounded" aria-hidden="true">set_meal</span>Porquinho</a></li>
-                        <li><a class="etiqueta-peixe" href="#tilapia"><span class="material-symbols-rounded" aria-hidden="true">set_meal</span>Tilápias</a></li>
-                        <li><a class="etiqueta-peixe" href="#tucunare"><span class="material-symbols-rounded" aria-hidden="true">set_meal</span>Tucunaré</a></li>
-                        <li><a class="etiqueta-peixe" href="#traira"><span class="material-symbols-rounded" aria-hidden="true">set_meal</span>Traíra</a></li>
-                    </ul>
-                </div>
-            </article>
+        function setOpen(open) {
+            nav.classList.toggle("is-open", open);
+            toggle.setAttribute("aria-expanded", String(open));
+            if (icon) icon.textContent = open ? "close" : "menu";
+        }
 
-            <!-- BACIA: Rio Grandinho e Rio Pântano -->
-            <article class="bacia">
-                <img class="bacia__capa" src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1200&q=80" alt="" loading="lazy" />
-                <div class="bacia__corpo">
-                    <div class="bacia__cabecalho">
-                        <h2 class="bacia__titulo">
-                            <span class="material-symbols-rounded" aria-hidden="true">sailing</span>
-                            Rio Grandinho e Rio Pântano
-                        </h2>
-                        <span class="bacia__contagem">9 espécies catalogadas</span>
-                    </div>
-                    <p class="bacia__texto">Afluentes preservados e calmos que alimentam a rica biodiversidade aquática da rota:</p>
-                    <ul class="bacia__etiquetas">
-                        <li><a class="etiqueta-peixe" href="#corvina"><span class="material-symbols-rounded" aria-hidden="true">set_meal</span>Corvina</a></li>
-                        <li><a class="etiqueta-peixe" href="#dourado-cachorro"><span class="material-symbols-rounded" aria-hidden="true">set_meal</span>Dourado Cachorro</a></li>
-                        <li><a class="etiqueta-peixe" href="#pacu-prata"><span class="material-symbols-rounded" aria-hidden="true">set_meal</span>Pacu Prata</a></li>
-                        <li><a class="etiqueta-peixe" href="#piau"><span class="material-symbols-rounded" aria-hidden="true">set_meal</span>Piau</a></li>
-                        <li><a class="etiqueta-peixe" href="#piranha"><span class="material-symbols-rounded" aria-hidden="true">set_meal</span>Piranha</a></li>
-                        <li><a class="etiqueta-peixe" href="#porquinho"><span class="material-symbols-rounded" aria-hidden="true">set_meal</span>Porquinho</a></li>
-                        <li><a class="etiqueta-peixe" href="#tilapia"><span class="material-symbols-rounded" aria-hidden="true">set_meal</span>Tilápias</a></li>
-                        <li><a class="etiqueta-peixe" href="#tucunare"><span class="material-symbols-rounded" aria-hidden="true">set_meal</span>Tucunaré</a></li>
-                        <li><a class="etiqueta-peixe" href="#traira"><span class="material-symbols-rounded" aria-hidden="true">set_meal</span>Traíra</a></li>
-                    </ul>
-                </div>
-            </article>
+        toggle.addEventListener("click", () => {
+            setOpen(toggle.getAttribute("aria-expanded") !== "true");
+        });
 
-                    <!-- GUIA DAS ESPÉCIES
-                         Cada <li class="especie" id="..."> é um cartão de peixe:
-                         foto, nome, nome científico, onde ocorre e um texto curto.
-                         Para mudar a foto: coloque img/peixes/<id>.jpg (o id do cartão).
-                         Para a grade ter mais/menos colunas: peixes.css, ".especies" (grid-template-columns). -->
-                    <h2 class="titulo-secao guia-especies__titulo" id="guia-especies">GUIA DAS ESPÉCIES</h2>
-                    <p class="guia-especies__aviso">
-                        Resumo de cada peixe da região. Nomes populares mudam de
-                        rio para rio; quando uma espécie não pôde ser confirmada, isso está dito.
-                    </p>
-                    <ul class="especies">
-                    <li class="especie" id="dourado">
-                        <div class="especie__foto">
-                            <img src="img/peixes/dourado.jpg" alt="Dourado" loading="lazy" decoding="async" data-remoto="https://commons.wikimedia.org/wiki/Special:FilePath/Dourado no Rio da Prata.JPG?width=800" />
-                            <span class="especie__foto-vazia" aria-hidden="true"><span class="material-symbols-rounded">set_meal</span>Foto em breve</span>
-                        </div>
-                        <div class="especie__corpo">
-                            <h3 class="especie__nome">Dourado</h3>
-                            <p class="especie__cientifico">Salminus brasiliensis</p>
-                            <span class="especie__selo">Predador de topo</span>
-                            <p class="especie__texto">Um dos maiores peixes de escamas da América do Sul: pode passar de 1 metro e de 30 kg. O nome vem do brilho dourado do corpo. É um predador que se alimenta de outros peixes e um dos troféus mais cobiçados da pesca esportiva.</p>
-                            <p class="especie__onde"><strong>Onde ocorre:</strong> Bacias dos rios Paraná, Paraguai e Uruguai.</p>
-                        </div>
-                    </li>
-                    <li class="especie" id="dourado-cachorro">
-                        <div class="especie__foto">
-                            <img src="img/peixes/dourado-cachorro.jpg" alt="Dourado Cachorro" loading="lazy" decoding="async" />
-                            <span class="especie__foto-vazia" aria-hidden="true"><span class="material-symbols-rounded">set_meal</span>Foto em breve</span>
-                        </div>
-                        <div class="especie__corpo">
-                            <h3 class="especie__nome">Dourado Cachorro</h3>
-                            <p class="especie__cientifico">identificação científica não confirmada</p>
-                            <span class="especie__selo">Nome regional</span>
-                            <p class="especie__texto">Nome popular usado na região nos levantamentos do Pantanal Paulista. Não encontramos fonte científica que ligue este nome a uma espécie específica, então preferimos não arriscar um nome científico nem uma descrição. Se você conhece a espécie, ela pode ser corrigida pela área administrativa.</p>
-                            <p class="especie__onde"><strong>Onde ocorre:</strong> Citado para o Rio São José dos Dourados e para os rios Grandinho e Pântano.</p>
-                        </div>
-                    </li>
-                    <li class="especie" id="pacu-caranha">
-                        <div class="especie__foto">
-                            <img src="img/peixes/pacu-caranha.jpg" alt="Pacu Caranha" loading="lazy" decoding="async" />
-                            <span class="especie__foto-vazia" aria-hidden="true"><span class="material-symbols-rounded">set_meal</span>Foto em breve</span>
-                        </div>
-                        <div class="especie__corpo">
-                            <h3 class="especie__nome">Pacu Caranha</h3>
-                            <p class="especie__cientifico">Piaractus mesopotamicus</p>
-                            <span class="especie__selo">Quase ameaçado (IUCN)</span>
-                            <p class="especie__texto">Peixe robusto, de corpo alto e achatado, cinza-escuro a prateado, com o peito amarelado. Adulto, entra nas matas alagadas para comer frutos e sementes que caem das árvores. Chega a cerca de 50 cm e até 20 kg e é muito usado em pesca esportiva e piscicultura.</p>
-                            <p class="especie__onde"><strong>Onde ocorre:</strong> Bacia Paraguai-Paraná.</p>
-                        </div>
-                    </li>
-                    <li class="especie" id="pacu-prata">
-                        <div class="especie__foto">
-                            <img src="img/peixes/pacu-prata.jpg" alt="Pacu-Prata" loading="lazy" decoding="async" />
-                            <span class="especie__foto-vazia" aria-hidden="true"><span class="material-symbols-rounded">set_meal</span>Foto em breve</span>
-                        </div>
-                        <div class="especie__corpo">
-                            <h3 class="especie__nome">Pacu-Prata</h3>
-                            <p class="especie__cientifico">gênero Myloplus (e parentes)</p>
-                            <span class="especie__selo">Nome popular amplo</span>
-                            <p class="especie__texto">“Pacu-prata” é um nome popular dado a pacus de corpo prateado e achatado, e não a uma única espécie. Em estudo recente com a bacia do Prata (Paraná e Paraguai), só duas espécies do gênero Myloplus foram reconhecidas: M. tiete e M. levis. Ambas têm descrições antigas e muito parecidas entre si.</p>
-                            <p class="especie__onde"><strong>Onde ocorre:</strong> Bacia do Prata (Paraná-Paraguai).</p>
-                        </div>
-                    </li>
-                    <li class="especie" id="piapara">
-                        <div class="especie__foto">
-                            <img src="img/peixes/piapara.jpg" alt="Piapara" loading="lazy" decoding="async" />
-                            <span class="especie__foto-vazia" aria-hidden="true"><span class="material-symbols-rounded">set_meal</span>Foto em breve</span>
-                        </div>
-                        <div class="especie__corpo">
-                            <h3 class="especie__nome">Piapara</h3>
-                            <p class="especie__cientifico">Megaleporinus elongatus</p>
-                            <span class="especie__selo">Peixe de piracema</span>
-                            <p class="especie__texto">Peixe de corpo alongado da família dos piaus, que migra rio acima para se reproduzir (potamódromo). Pode chegar a cerca de 50 cm. Está classificado como “pouco preocupante” pela IUCN.</p>
-                            <p class="especie__onde"><strong>Onde ocorre:</strong> Bacias do Paraná e do Prata, segundo o FishBase.</p>
-                        </div>
-                    </li>
-                    <li class="especie" id="piau">
-                        <div class="especie__foto">
-                            <img src="img/peixes/piau.jpg" alt="Piau" loading="lazy" decoding="async" />
-                            <span class="especie__foto-vazia" aria-hidden="true"><span class="material-symbols-rounded">set_meal</span>Foto em breve</span>
-                        </div>
-                        <div class="especie__corpo">
-                            <h3 class="especie__nome">Piau</h3>
-                            <p class="especie__cientifico">gêneros Leporinus e Megaleporinus</p>
-                            <span class="especie__selo">Nome popular amplo</span>
-                            <p class="especie__texto">“Piau” (ou “piava”) é o nome popular de vários peixes de corpo alongado, muitos com manchas escuras, da família Anostomidae. O nome “piavuçu”, por exemplo, indica um piau grande. Por isso, o piau do seu rio pode ser de espécies diferentes das de outro rio.</p>
-                            <p class="especie__onde"><strong>Onde ocorre:</strong> Alto rio Paraná (para o piavuçu, Megaleporinus piavussu, endêmico do alto Paraná).</p>
-                        </div>
-                    </li>
-                    <li class="especie" id="lambari">
-                        <div class="especie__foto">
-                            <img src="img/peixes/lambari.jpg" alt="Lambaris" loading="lazy" decoding="async" />
-                            <span class="especie__foto-vazia" aria-hidden="true"><span class="material-symbols-rounded">set_meal</span>Foto em breve</span>
-                        </div>
-                        <div class="especie__corpo">
-                            <h3 class="especie__nome">Lambaris</h3>
-                            <p class="especie__cientifico">gênero Astyanax e parentes</p>
-                            <span class="especie__selo">Nome popular amplo</span>
-                            <p class="especie__texto">Peixes pequenos, de cardume, muito comuns em rios e lagoas. São a base da cadeia alimentar: alimentam peixes maiores, como a traíra. “Lambari” cobre muitas espécies, sobretudo do gênero Astyanax.</p>
-                            <p class="especie__onde"><strong>Onde ocorre:</strong> Presente em quase todos os rios da região.</p>
-                        </div>
-                    </li>
-                    <li class="especie" id="barbado">
-                        <div class="especie__foto">
-                            <img src="img/peixes/barbado.jpg" alt="Barbado" loading="lazy" decoding="async" />
-                            <span class="especie__foto-vazia" aria-hidden="true"><span class="material-symbols-rounded">set_meal</span>Foto em breve</span>
-                        </div>
-                        <div class="especie__corpo">
-                            <h3 class="especie__nome">Barbado</h3>
-                            <p class="especie__cientifico">bagres de barbilhões longos (família Pimelodidae)</p>
-                            <span class="especie__selo">Nome popular amplo</span>
-                            <p class="especie__texto">Nome popular de bagres da família Pimelodidae, reconhecidos pelos barbilhões compridos perto da boca. Esses peixes de couro vivem perto do fundo. Como o nome muda de rio para rio, o FishBase é usado aqui como referência de uma espécie parente (Pimelodus maculatus).</p>
-                            <p class="especie__onde"><strong>Onde ocorre:</strong> Bacia do Paraná.</p>
-                        </div>
-                    </li>
-                    <li class="especie" id="corvina">
-                        <div class="especie__foto">
-                            <img src="img/peixes/corvina.jpg" alt="Corvina" loading="lazy" decoding="async" />
-                            <span class="especie__foto-vazia" aria-hidden="true"><span class="material-symbols-rounded">set_meal</span>Foto em breve</span>
-                        </div>
-                        <div class="especie__corpo">
-                            <h3 class="especie__nome">Corvina</h3>
-                            <p class="especie__cientifico">Plagioscion squamosissimus</p>
-                            <span class="especie__selo">Não nativa do alto Paraná</span>
-                            <p class="especie__texto">Chamada de pescada em partes da Amazônia, é predadora e come peixes. Chega a cerca de 80 cm. Sua origem é amazônica e do Orinoco: no alto rio Paraná ela é considerada não nativa, introduzida por sua importância comercial.</p>
-                            <p class="especie__onde"><strong>Onde ocorre:</strong> Amazonas, Orinoco, Paraná, Paraguai e São Francisco (hoje espalhada por reservatórios).</p>
-                        </div>
-                    </li>
-                    <li class="especie" id="piracanjuba">
-                        <div class="especie__foto">
-                            <img src="img/peixes/piracanjuba.jpg" alt="Piracanjuba" loading="lazy" decoding="async" />
-                            <span class="especie__foto-vazia" aria-hidden="true"><span class="material-symbols-rounded">set_meal</span>Foto em breve</span>
-                        </div>
-                        <div class="especie__corpo">
-                            <h3 class="especie__nome">Piracanjuba</h3>
-                            <p class="especie__cientifico">Brycon orbignyanus</p>
-                            <span class="especie__selo especie__selo--alerta">Criticamente em perigo — pesca proibida</span>
-                            <p class="especie__texto">O nome vem do tupi e quer dizer “peixe de cabeça amarela”. É uma espécie migratória, só encontrada nas bacias do Paraná e do Uruguai, com carne rosada. A população caiu pelo menos 80% em 30 anos, sobretudo por causa das barragens. Hoje está na lista nacional de espécies ameaçadas: capturar, transportar e vender exemplares silvestres é proibido.</p>
-                            <p class="especie__onde"><strong>Onde ocorre:</strong> Bacias dos rios Paraná e Uruguai.</p>
-                        </div>
-                    </li>
-                    <li class="especie" id="piranha">
-                        <div class="especie__foto">
-                            <img src="img/peixes/piranha.jpg" alt="Piranha" loading="lazy" decoding="async" />
-                            <span class="especie__foto-vazia" aria-hidden="true"><span class="material-symbols-rounded">set_meal</span>Foto em breve</span>
-                        </div>
-                        <div class="especie__corpo">
-                            <h3 class="especie__nome">Piranha</h3>
-                            <p class="especie__cientifico">Serrasalmus maculatus (piranha-amarela)</p>
-                            <span class="especie__selo">Cuidado ao entrar na água</span>
-                            <p class="especie__texto">A piranha-amarela vive em pequenos grupos, perto da vegetação, e come principalmente pedaços de nadadeiras e músculo de outros peixes. Chega a cerca de 26 cm. Costuma haver mordidas em banhistas em represas na época de reprodução, quando os adultos defendem os ninhos e os filhotes.</p>
-                            <p class="especie__onde"><strong>Onde ocorre:</strong> Bacias amazônica e Paraguai-Paraná.</p>
-                        </div>
-                    </li>
-                    <li class="especie" id="porquinho">
-                        <div class="especie__foto">
-                            <img src="img/peixes/porquinho.jpg" alt="Porquinho" loading="lazy" decoding="async" />
-                            <span class="especie__foto-vazia" aria-hidden="true"><span class="material-symbols-rounded">set_meal</span>Foto em breve</span>
-                        </div>
-                        <div class="especie__corpo">
-                            <h3 class="especie__nome">Porquinho</h3>
-                            <p class="especie__cientifico">identificação científica não confirmada</p>
-                            <span class="especie__selo">Nome regional</span>
-                            <p class="especie__texto">Nome regional usado nos levantamentos das bacias da região. Não encontramos fonte científica que ligue este nome a uma única espécie, então não colocamos nome científico nem descrição inventada. A informação pode ser completada pela área administrativa.</p>
-                            <p class="especie__onde"><strong>Onde ocorre:</strong> Citado para as três bacias da região.</p>
-                        </div>
-                    </li>
-                    <li class="especie" id="tucunare">
-                        <div class="especie__foto">
-                            <img src="img/peixes/tucunare.jpg" alt="Tucunaré" loading="lazy" decoding="async" />
-                            <span class="especie__foto-vazia" aria-hidden="true"><span class="material-symbols-rounded">set_meal</span>Foto em breve</span>
-                        </div>
-                        <div class="especie__corpo">
-                            <h3 class="especie__nome">Tucunaré</h3>
-                            <p class="especie__cientifico">Cichla kelberi e Cichla piquiti</p>
-                            <span class="especie__selo">Introduzido</span>
-                            <p class="especie__texto">Peixe amazônico, lutador, muito procurado na pesca esportiva. Nos rios e represas da bacia do Paraná ele foi introduzido: estudos genéticos confirmaram duas espécies, o tucunaré-amarelo (C. kelberi) e o tucunaré-azul (C. piquiti), e também híbridos entre elas.</p>
-                            <p class="especie__onde"><strong>Onde ocorre:</strong> Nativo da Amazônia; introduzido na bacia do Paraná.</p>
-                        </div>
-                    </li>
-                    <li class="especie" id="traira">
-                        <div class="especie__foto">
-                            <img src="img/peixes/traira.jpg" alt="Traíra" loading="lazy" decoding="async" data-remoto="https://commons.wikimedia.org/wiki/Special:FilePath/Hoplias malabaricus2.jpg?width=800" />
-                            <span class="especie__foto-vazia" aria-hidden="true"><span class="material-symbols-rounded">set_meal</span>Foto em breve</span>
-                        </div>
-                        <div class="especie__corpo">
-                            <h3 class="especie__nome">Traíra</h3>
-                            <p class="especie__cientifico">Hoplias malabaricus</p>
-                            <span class="especie__selo">Pouco preocupante (IUCN)</span>
-                            <p class="especie__texto">Predadora de emboscada, de corpo alongado e dentes fortes, que passa o dia entre a vegetação e caça à noite. Os machos cuidam do ninho mesmo depois de os ovos eclodirem. Chega a cerca de 65 cm e mais de 3 kg e é um peixe de pesca esportiva e comercial. Peixe vivo exige cuidado ao manusear: dentes afiados e corpo escorregadio.</p>
-                            <p class="especie__onde"><strong>Onde ocorre:</strong> Quase todas as bacias, da Costa Rica à Argentina.</p>
-                        </div>
-                    </li>
-                    <li class="especie" id="tilapia">
-                        <div class="especie__foto">
-                            <img src="img/peixes/tilapia.jpg" alt="Tilápia" loading="lazy" decoding="async" />
-                            <span class="especie__foto-vazia" aria-hidden="true"><span class="material-symbols-rounded">set_meal</span>Foto em breve</span>
-                        </div>
-                        <div class="especie__corpo">
-                            <h3 class="especie__nome">Tilápia</h3>
-                            <p class="especie__cientifico">Oreochromis niloticus (tilápia-do-nilo)</p>
-                            <span class="especie__selo especie__selo--alerta">Introduzida (invasora)</span>
-                            <p class="especie__texto">Origem africana. É a tilápia mais criada no mundo, mas em rios e represas brasileiras ela é espécie introduzida e pode competir com os peixes nativos. Por isso não deve ser solta em rios e lagoas.</p>
-                            <p class="especie__onde"><strong>Onde ocorre:</strong> Nativa da África e do Oriente Médio; introduzida em muitos países.</p>
-                        </div>
-                    </li>
-                    </ul>
+        nav.addEventListener("click", (event) => {
+            if (event.target.closest("a")) setOpen(false);
+        });
+    }
+})();
 
-                    <!-- FAIXA DE PRESERVAÇÃO -->
-                    <aside class="peixes-preservacao">
-                        <h2>Pesca esportiva e preservação ambiental</h2>
-                        <p>
-                            A prática da pesca no Pantanal Paulista incentiva a modalidade do
-                            “Pesque e Solte”, preservando a maturação das espécies nativas e
-                            mantendo viva a biodiversidade dos rios paulistas para os futuros
-                            visitantes. Antes de pescar, confira os períodos de defeso (piracema),
-                            os tamanhos mínimos e as espécies protegidas junto aos órgãos
-                            ambientais.
-                        </p>
-                    </aside>
-                </div>
-            </section>
-            <!-- ======== FIM: SEÇÃO #peixes ======== -->
-        </main>
+/* ===== 2) CARROSSEL DE EVENTOS ===== */
+(function () {
+    "use strict";
 
-    <!-- RODAPÉ -->
-    <footer class="rodape">
-            <!-- Ondas decorativas do fundo (só enfeite: o leitor de tela ignora).
-                 Duas peças: uma presa ao topo (mancha amarela) e outra à base. -->
-            <svg
-                class="rodape__decoracao rodape__decoracao--cima"
-                viewBox="0 0 1440 260"
-                preserveAspectRatio="xMinYMin slice"
-                aria-hidden="true"
-                focusable="false"
-            >
-                <path
-                    fill="#143a08"
-                    opacity=".55"
-                    d="M820 0H1440V250C1360 215 1290 150 1190 140C1050 126 960 190 890 130C850 96 835 45 820 0Z"
-                />
-                <path
-                    fill="#fbb230"
-                    d="M0 0H620C560 28 500 52 420 64C300 82 150 60 70 88C36 100 12 112 0 128Z"
-                />
-            </svg>
-            <svg
-                class="rodape__decoracao rodape__decoracao--baixo"
-                viewBox="0 0 1440 240"
-                preserveAspectRatio="xMaxYMax slice"
-                aria-hidden="true"
-                focusable="false"
-            >
-                <path
-                    fill="#2a6a14"
-                    opacity=".75"
-                    d="M520 240C640 160 760 190 880 150C1010 106 1100 50 1210 60C1300 68 1370 30 1440 0V240Z"
-                />
-                <path
-                    fill="#357a1c"
-                    opacity=".55"
-                    d="M0 240V150C120 110 230 170 360 190C450 204 500 225 520 240Z"
-                />
-            </svg>
+    const secao = document.getElementById("eventos");
+    const trilho = document.getElementById("eventos-trilho");
+    const botao = document.getElementById("eventos-pausa");
+    if (!secao || !trilho || !botao) return;
 
-            <div class="rodape__conteudo">
-                <!-- Parte de cima: 4 colunas (marca, apresentação, navegação, redes) -->
-                <div class="rodape__principal">
-                    <!-- Coluna 1: marca (clicar leva ao início) -->
-                    <a
-                        class="rodape__marca"
-                        href="index.html"
-                        aria-label="Pantanal Paulista - voltar ao início"
-                    >
-                        <img class="rodape__logo" src="img/logo.png" alt="" width="160" height="160" />
-                        <span class="rodape__marca-texto">
-                            <span class="rodape__marca-topo">Região Turística</span>
-                            <span class="rodape__marca-nome">Pantanal Paulista</span>
-                        </span>
-                    </a>
+    const janela = trilho.parentElement;
+    const VELOCIDADE = 50;
 
-                    <!-- Coluna 2: apresentação + botão -->
-                    <div class="rodape__sobre">
-                        <h2 class="rodape__sobre-titulo">Descubra o Pantanal Paulista</h2>
-                        <p>
-                            Cidades do extremo noroeste paulista, onde os rios Tietê, Paraná e
-                            Aguapeí se encontram: pesca esportiva, praias de água doce, natureza
-                            preservada e cultura para toda a família.
-                        </p>
-                        <a class="rodape__botao" href="index.html#quem-somos">
-                            Saiba mais
-                            <span class="material-symbols-rounded" aria-hidden="true"
-                                >arrow_forward</span
-                            >
-                        </a>
-                    </div>
+    function imagemGenerica(indice) {
+        const cores = [
+            ["#163808", "#8fc79a"],
+            ["#2f7d6d", "#a8dccf"],
+            ["#3b7a2a", "#cfe3a0"],
+        ];
+        const par = cores[indice % cores.length];
+        const svg =
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">' +
+            '<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' +
+            par[1] +
+            '"/>' +
+            '<stop offset="1" stop-color="' +
+            par[0] +
+            '"/></linearGradient></defs>' +
+            '<rect width="400" height="600" fill="url(#g)"/>' +
+            '<path d="M0 430 Q100 380 200 430 T400 430 V600 H0Z" fill="#fff" opacity=".25"/>' +
+            '<path d="M0 480 Q100 430 200 480 T400 480 V600 H0Z" fill="#fff" opacity=".25"/></svg>';
+        return "data:image/svg+xml," + encodeURIComponent(svg);
+    }
 
-                    <!-- Coluna 3: navegação (mesmos destinos do menu do topo) -->
-                    <nav class="rodape__coluna" aria-labelledby="rodape-nav-titulo">
-                        <h2 class="rodape__coluna-titulo" id="rodape-nav-titulo">
-                            <span class="material-symbols-rounded" aria-hidden="true">eco</span>
-                            Navegação
-                        </h2>
-                        <ul class="rodape__lista">
-                            <li><a href="index.html">Início</a></li>
-                            <li><a href="index.html#quem-somos">Quem somos</a></li>
-                            <li><a href="cidades.html">Cidades</a></li>
-                            <li><a href="peixes.html">Peixes</a></li>
-                            <li><a href="index.html#eventos">Eventos</a></li>
-                            <li><a href="admin.html" class="rodape__admin">Área administrativa (login)</a></li>
-                        </ul>
-                    </nav>
+    function el(tag, classe, texto) {
+        const e = document.createElement(tag);
+        if (classe) e.className = classe;
+        if (texto) e.textContent = texto;
+        return e;
+    }
 
-                    <!-- Coluna 4: redes sociais (links reais da Região Turística) -->
-                    <div class="rodape__coluna">
-                        <h2 class="rodape__coluna-titulo">
-                            <span class="material-symbols-rounded" aria-hidden="true">eco</span>
-                            Siga-nos
-                        </h2>
-                        <p class="rodape__redes-texto">
-                            Acompanhe nossas redes sociais e fique por dentro das novidades.
-                        </p>
-                        <ul class="rodape__redes">
-                            <li>
-                                <a
-                                    id="link-instagram"
-                                    href="https://www.instagram.com/rtpantanal/"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    aria-label="Instagram @rtpantanal (abre em nova aba)"
-                                >
-                                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                                        <rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2" />
-                                        <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2" />
-                                        <circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" />
-                                    </svg>
-                                </a>
-                            </li>
-                            <li>
-                                <a
-                                    id="link-facebook"
-                                    href="https://www.facebook.com/rtpantanalpaulista/"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    aria-label="Facebook Região Turística Pantanal Paulista (abre em nova aba)"
-                                >
-                                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                                        <path
-                                            fill="currentColor"
-                                            d="M13.6 21v-8h2.7l.4-3.2h-3.1V7.8c0-.9.3-1.5 1.6-1.5h1.7V3.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.3H7.7V13h2.7v8z"
-                                        />
-                                    </svg>
-                                </a>
-                            </li>
-                            <!-- Para ADICIONAR outra rede (quando existir o perfil oficial),
-                                 copie um <li> acima, troque o href e o aria-label e coloque
-                                 o <svg> do ícone da rede. -->
-                        </ul>
-                    </div>
-                </div>
+    function criarCard(ev, i) {
+        const li = el("li", "eventos__item");
+        const fig = el("figure", "evento");
+        const midia = el("div", "evento__midia");
 
-                <!-- Linha de baixo: contato e direitos autorais -->
-                <div class="rodape__base">
-                    <ul class="rodape__contato">
-                        <li>
-                            <span
-                                class="rodape__contato-icone material-symbols-rounded"
-                                aria-hidden="true"
-                                >location_on</span
-                            >
-                            <span>
-                                <strong>Região Turística Pantanal Paulista</strong>
-                                Extremo noroeste de São Paulo • Brasil
-                            </span>
-                        </li>
-                        <li>
-                            <span
-                                class="rodape__contato-icone material-symbols-rounded"
-                                aria-hidden="true"
-                                >mail</span
-                            >
-                            <span>
-                                <strong>E-mail</strong>
-                                <a id="display-email" href="mailto:rtpantanalpaulista@gmail.com"
-                                    >rtpantanalpaulista@gmail.com</a
-                                >
-                            </span>
-                        </li>
-                        <li>
-                            <span class="rodape__contato-icone" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" focusable="false">
-                                    <rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2" />
-                                    <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2" />
-                                    <circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" />
-                                </svg>
-                            </span>
-                            <span>
-                                <strong>Instagram</strong>
-                                <a id="display-instagram"
-                                    href="https://www.instagram.com/rtpantanal/"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    >@rtpantanal</a
-                                >
-                            </span>
-                        </li>
-                        <li id="contato-telefone" hidden>
-                            <span class="rodape__contato-icone material-symbols-rounded" aria-hidden="true">call</span>
-                            <span>
-                                <strong>Telefone</strong>
-                                <span id="display-telefone"></span>
-                            </span>
-                        </li>
-                    </ul>
+        const gatilho = el("button", "evento__gatilho");
+        gatilho.type = "button";
+        gatilho.setAttribute("aria-expanded", "false");
+        gatilho.setAttribute("aria-label", ev.categoria + ": " + ev.titulo + ". Ver detalhes");
 
-                    <!-- O ano é atualizado sozinho pelo index.js (2026 é só o valor de reserva). -->
-                    <p class="rodape__direitos">
-                        © <span id="rodape-ano">2026</span> Região Turística Pantanal Paulista.<br />
-                        Todos os direitos reservados.
-                    </p>
-                </div>
-            </div>
-        </footer>
-</body>
-</html>
+        const img = el("img", "evento__imagem");
+        img.src = ev.imagem || imagemGenerica(i);
+        img.alt = ev.alt || "";
+        img.loading = "lazy";
+        gatilho.appendChild(img);
+
+        const info = el("div", "evento__info");
+        info.appendChild(el("h3", "evento__subtitulo", ev.titulo));
+
+        const meta = el("p", "evento__meta");
+        meta.appendChild(document.createTextNode(ev.data));
+        meta.appendChild(document.createElement("br"));
+        meta.appendChild(document.createTextNode(ev.local));
+        info.appendChild(meta);
+
+        info.appendChild(el("p", "evento__descricao", ev.descricao));
+
+        const saiba = el("a", "evento__saiba", ev.textoLink || "Saiba mais");
+        saiba.href = ev.link || "#";
+        if (/^https?:/.test(saiba.href) && saiba.origin !== location.origin) {
+            saiba.target = "_blank";
+            saiba.rel = "noopener noreferrer";
+        }
+        info.appendChild(saiba);
+
+        midia.append(gatilho, info);
+        fig.append(midia, el("figcaption", "evento__nome", ev.categoria));
+        li.appendChild(fig);
+        return li;
+    }
+
+    let originais = [];
+
+    function iniciar(eventos) {
+        eventos.forEach(function (ev, i) {
+            trilho.appendChild(criarCard(ev, i));
+        });
+        originais = Array.from(trilho.children);
+        montar();
+    }
+
+    function copiar(lista) {
+        lista.forEach(function (li) {
+            const clone = li.cloneNode(true);
+            clone.dataset.clone = "true";
+            clone.setAttribute("aria-hidden", "true");
+            clone.querySelectorAll("a, button").forEach(function (x) {
+                x.tabIndex = -1;
+            });
+            trilho.appendChild(clone);
+        });
+    }
+
+    function fechar() {
+        trilho.querySelectorAll(".evento--aberto").forEach(function (c) {
+            c.classList.remove("evento--aberto");
+        });
+        trilho.querySelectorAll(".evento__gatilho").forEach(function (b) {
+            b.setAttribute("aria-expanded", "false");
+        });
+    }
+
+    function alternar(card) {
+        const abrir = !card.classList.contains("evento--aberto");
+        fechar();
+        if (abrir) {
+            card.classList.add("evento--aberto");
+            card.querySelector(".evento__gatilho").setAttribute("aria-expanded", "true");
+        }
+    }
+
+    trilho.addEventListener("click", function (e) {
+        const gatilho = e.target.closest(".evento__gatilho");
+        if (gatilho) return alternar(gatilho.closest(".evento"));
+        if (e.target.closest(".evento__info") && !e.target.closest("a")) fechar();
+    });
+
+    document.addEventListener("click", function (e) {
+        if (!e.target.closest(".evento")) fechar();
+    });
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") fechar();
+    });
+
+    function montar() {
+        fechar();
+        trilho.querySelectorAll("[data-clone]").forEach(function (c) {
+            c.remove();
+        });
+        const larguraOriginais = originais.reduce(function (soma, li) {
+            return soma + li.offsetWidth;
+        }, 0);
+        if (!larguraOriginais) return;
+        const repeticoes = Math.max(1, Math.ceil(janela.offsetWidth / larguraOriginais));
+        for (let i = 1; i < repeticoes; i++) copiar(originais);
+        const bloco = Array.from(trilho.children);
+        const distancia = bloco.reduce(function (soma, li) {
+            return soma + li.offsetWidth;
+        }, 0);
+        copiar(bloco);
+        trilho.style.setProperty("--ev-distancia", distancia + "px");
+        trilho.style.setProperty("--ev-duracao", distancia / VELOCIDADE + "s");
+    }
+
+    botao.addEventListener("click", function () {
+        const pausado = secao.classList.toggle("eventos--pausado");
+        botao.setAttribute("aria-pressed", pausado);
+        botao.textContent = pausado ? "Retomar carrossel" : "Pausar carrossel";
+    });
+
+    let espera;
+    let larguraAnterior = window.innerWidth;
+    window.addEventListener("resize", function () {
+        if (window.innerWidth === larguraAnterior) return;
+        larguraAnterior = window.innerWidth;
+        clearTimeout(espera);
+        espera = setTimeout(montar, 200);
+    });
+
+    // Os eventos vêm de eventos.json; sem eles, a seção fica oculta
+    fetch(ARQUIVO_EVENTOS, { cache: "no-cache" })
+        .then(function (resposta) {
+            if (!resposta.ok) throw new Error("HTTP " + resposta.status);
+            return resposta.json();
+        })
+        .then(function (dados) {
+            const eventos = (dados.eventos || []).filter(function (ev) {
+                return ev && ev.titulo;
+            });
+            if (eventos.length) iniciar(eventos);
+            else secao.hidden = true;
+        })
+        .catch(function () {
+            secao.hidden = true;
+        });
+})();
+
+/* ===== 3) FILTRO DE CIDADES (cidades.html) ===== */
+(function () {
+    "use strict";
+
+    const campo = document.getElementById("input-filtro-cidades");
+    const lista = document.getElementById("grid-cidades");
+    const aviso = document.getElementById("filtro-vazio");
+    if (!campo || !lista) return;
+
+    function normalizar(texto) {
+        return texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+    }
+
+    // Índice de busca: nome/slogan do card + texto da seção de detalhes da cidade.
+    // Montado no primeiro uso, para já incluir textos vindos de dados.json.
+    let itens = null;
+
+    function montarIndice() {
+        itens = Array.from(lista.querySelectorAll(".card-imagem-caixa")).map(function (card) {
+            const detalhe = document.getElementById(card.id.replace("card-", "detalhe-"));
+            const grade = detalhe ? detalhe.querySelector(".cidade__grade") : null;
+            const titulo = detalhe ? detalhe.querySelector(".mapa-titulo") : null;
+            const texto = [card.textContent, titulo && titulo.textContent, grade && grade.textContent].join(" ");
+            return { card: card, indice: normalizar(texto) };
+        });
+    }
+
+    document.addEventListener("cidades:prontas", function () {
+        itens = null;
+    });
+
+    campo.addEventListener("input", function () {
+        if (!itens) montarIndice();
+        const termo = normalizar(campo.value);
+        let visiveis = 0;
+        itens.forEach(function (item) {
+            const mostrar = !termo || item.indice.indexOf(termo) !== -1;
+            item.card.hidden = !mostrar;
+            if (mostrar) visiveis++;
+        });
+        if (aviso) aviso.hidden = visiveis > 0;
+    });
+})();
+
+/* ===== 4) ANO DO RODAPÉ ===== */
+(function () {
+    "use strict";
+
+    const ano = document.getElementById("rodape-ano");
+    if (ano) ano.textContent = new Date().getFullYear();
+})();
+
+/* ===== 5) CONTEÚDO EDITÁVEL: CONTATOS (dados.json) =====
+   Aplica em todas as páginas o telefone, e-mail e redes sociais salvos pelo
+   painel. Sem o arquivo (ou abrindo a página direto do disco), vale o HTML. */
+(function () {
+    "use strict";
+
+    function somenteUsuario(valor) {
+        return String(valor || "").replace(/[^\w.\-]/g, "");
+    }
+
+    function definirTexto(id, texto) {
+        const alvo = document.getElementById(id);
+        if (alvo && texto) alvo.textContent = texto;
+        return alvo;
+    }
+
+    function aplicarContato(contato) {
+        if (contato.telefone) {
+            definirTexto("display-telefone", contato.telefone);
+            const itemTelefone = document.getElementById("contato-telefone");
+            if (itemTelefone) itemTelefone.hidden = false;
+        }
+
+        const email = definirTexto("display-email", contato.email);
+        if (email && contato.email) email.href = "mailto:" + contato.email;
+
+        const redes = [
+            ["link-instagram", "https://www.instagram.com/", contato.instagram],
+            ["link-facebook", "https://www.facebook.com/", contato.facebook],
+        ];
+        redes.forEach(function (rede) {
+            const alvo = document.getElementById(rede[0]);
+            const usuario = somenteUsuario(rede[2]);
+            if (alvo && usuario) alvo.href = rede[1] + usuario + "/";
+        });
+
+        // Instagram da linha inferior do rodapé: mostra o @ e aponta para o mesmo perfil
+        const usuarioInsta = somenteUsuario(contato.instagram);
+        const textoInsta = document.getElementById("display-instagram");
+        if (textoInsta && usuarioInsta) {
+            textoInsta.textContent = "@" + usuarioInsta;
+            textoInsta.href = "https://www.instagram.com/" + usuarioInsta + "/";
+        }
+    }
+
+    fetch(ARQUIVO_DADOS, { cache: "no-cache" })
+        .then(function (resposta) {
+            return resposta.ok ? resposta.json() : null;
+        })
+        .then(function (dados) {
+            if (dados) aplicarContato(dados.contato || {});
+        })
+        .catch(function () {
+            /* sem dados.json: mantém o conteúdo original */
+        });
+})();
+
+/* ===== 6) DETALHES DAS CIDADES (cidades.html) =====
+   Todo o conteúdo das cidades vem de cidades.json, com a mesma estrutura para
+   as 12: nome, slogan, descrição, dados rápidos, destaques (com descrição e
+   detalhes opcionais), informações, contato e mapa. */
+(function () {
+    "use strict";
+
+    const area = document.getElementById("mapas");
+    if (!area) return;
+
+    const REGEX_EMAIL = /^[\w.+-]+@[\w-]+(\.[\w-]+)+$/;
+    const REGEX_SITE = /^(https?:\/\/)?([a-z0-9-]+\.)+[a-z]{2,}(\/\S*)?$/i;
+
+    function el(tag, classe, texto) {
+        const e = document.createElement(tag);
+        if (classe) e.className = classe;
+        if (texto) e.textContent = texto;
+        return e;
+    }
+
+    function paragrafos(texto) {
+        return String(texto || "").split(/\n{2,}/).map(function (p) {
+            return p.trim();
+        }).filter(Boolean);
+    }
+
+    // E-mails e endereços de site viram links; o restante continua texto.
+    function valorComLink(valor) {
+        const texto = String(valor || "").trim();
+        if (REGEX_EMAIL.test(texto)) {
+            const a = el("a", "", texto);
+            a.href = "mailto:" + texto;
+            return a;
+        }
+        if (REGEX_SITE.test(texto)) {
+            const a = el("a", "", texto);
+            a.href = /^https?:/i.test(texto) ? texto : "https://" + texto;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            return a;
+        }
+        return document.createTextNode(texto);
+    }
+
+    // Linhas "Rótulo: valor" separadas por quebra de linha
+    function linhasRotuloValor(classe, itens) {
+        const p = el("p", classe);
+        itens.forEach(function (item, i) {
+            if (i) p.appendChild(document.createElement("br"));
+            if (item.rotulo) {
+                p.appendChild(el("strong", "", item.rotulo + ":"));
+                p.appendChild(document.createTextNode(" "));
+            }
+            p.appendChild(valorComLink(item.valor));
+        });
+        return p;
+    }
+
+    function bloco(classe, titulo) {
+        const b = el("div", "vidro " + classe);
+        b.appendChild(el("div", "info-subtitulo", titulo));
+        return b;
+    }
+
+    function blocoSobre(c) {
+        const b = bloco("cidade__sobre", c.slogan || c.nome);
+        const desc = el("div", "info-descricao");
+        paragrafos(c.descricao).forEach(function (texto) {
+            desc.appendChild(el("p", "", texto));
+        });
+        b.appendChild(desc);
+        return b;
+    }
+
+    function blocoDados(itens) {
+        const b = el("div", "vidro cidade__dados");
+        const dl = el("dl", "info-dados");
+        itens.forEach(function (item) {
+            const linha = el("div", "info-dado");
+            linha.appendChild(el("dt", "info-dado-titulo", item.rotulo));
+            linha.appendChild(el("dd", "info-dado-valor", item.valor));
+            dl.appendChild(linha);
+        });
+        b.appendChild(dl);
+        return b;
+    }
+
+    function itemDestaque(d) {
+        const li = el("li");
+        const textos = paragrafos(d.descricao);
+        const detalhes = d.detalhes || [];
+        if (!textos.length && !detalhes.length) {
+            li.textContent = d.nome;
+            return li;
+        }
+        const det = el("details", "atrativo");
+        det.appendChild(el("summary", "atrativo__nome", d.nome));
+        const corpo = el("div", "atrativo__corpo");
+        textos.forEach(function (texto) {
+            corpo.appendChild(el("p", "", texto));
+        });
+        if (detalhes.length) corpo.appendChild(linhasRotuloValor("atrativo__detalhes", detalhes));
+        det.appendChild(corpo);
+        li.appendChild(det);
+        return li;
+    }
+
+    function blocoDestaques(itens) {
+        const b = bloco("cidade__atracoes", "Destaques e Visitas");
+        const ul = el("ul", "info-lista");
+        itens.forEach(function (d) {
+            ul.appendChild(itemDestaque(d));
+        });
+        b.appendChild(ul);
+        return b;
+    }
+
+    function blocoInformacoes(c) {
+        const b = bloco("cidade__acesso", "Informações");
+        const desc = el("div", "info-descricao");
+        paragrafos(c.informacoes).forEach(function (texto) {
+            desc.appendChild(el("p", "", texto));
+        });
+        if (c.contato && c.contato.length) desc.appendChild(linhasRotuloValor("info-contato", c.contato));
+        b.appendChild(desc);
+        return b;
+    }
+
+    function blocoMapa(local) {
+        const b = bloco("cidade__mapa", "Localização no Mapa");
+        const iframe = el("iframe");
+        iframe.src = "https://www.google.com/maps?q=" + encodeURIComponent(local) + "&output=embed";
+        iframe.loading = "lazy";
+        iframe.title = "Mapa: " + local;
+        iframe.setAttribute("allowfullscreen", "");
+        b.appendChild(iframe);
+        return b;
+    }
+
+    function montarCidade(alvo, c) {
+        alvo.textContent = "";
+        alvo.appendChild(el("h2", "mapa-titulo", c.nome));
+
+        const grade = el("div", "cidade__grade");
+        grade.appendChild(blocoSobre(c));
+        if (c.dados && c.dados.length) grade.appendChild(blocoDados(c.dados));
+        if (c.destaques && c.destaques.length) grade.appendChild(blocoDestaques(c.destaques));
+        if (paragrafos(c.informacoes).length || (c.contato && c.contato.length)) grade.appendChild(blocoInformacoes(c));
+        alvo.appendChild(grade);
+
+        if (c.mapa) alvo.appendChild(blocoMapa(c.mapa));
+
+        const voltar = el("a", "card-botao cidade__voltar", "← Voltar às cidades");
+        voltar.href = "#cidades";
+        alvo.appendChild(voltar);
+    }
+
+    fetch(ARQUIVO_CIDADES, { cache: "no-cache" })
+        .then(function (resposta) {
+            if (!resposta.ok) throw new Error("HTTP " + resposta.status);
+            return resposta.json();
+        })
+        .then(function (dados) {
+            Object.keys(dados.cidades || {}).forEach(function (slug) {
+                const alvo = document.getElementById("detalhe-" + slug);
+                if (alvo) montarCidade(alvo, dados.cidades[slug]);
+            });
+            document.dispatchEvent(new CustomEvent("cidades:prontas"));
+            // quem chegou por um link direto (#detalhe-...) já estava posicionado antes do conteúdo existir
+            const destino = location.hash ? document.getElementById(location.hash.slice(1)) : null;
+            if (destino && area.contains(destino)) destino.scrollIntoView();
+        })
+        .catch(function () {
+            const aviso = el("p", "filtro__vazio", "Não foi possível carregar os detalhes das cidades. Tente novamente em instantes.");
+            area.appendChild(aviso);
+        });
+})();
+
+/* ===== 7) PEIXES (peixes.html) =====
+   Fotos dos peixes. Ordem: 1) foto local em img/peixes/<id>.jpg; 2) foto remota
+   (data-remoto), se existir; 3) ícone "Foto em breve". Os peixes ficam escritos no HTML. */
+(function () {
+    "use strict";
+
+    document.querySelectorAll(".especie__foto img").forEach(function (img) {
+        const caixa = img.closest(".especie__foto");
+        let tentouRemoto = false;
+
+        function falhou() {
+            const remoto = img.dataset.remoto;
+            if (remoto && !tentouRemoto) {
+                tentouRemoto = true;
+                img.src = remoto;
+            } else {
+                caixa.classList.add("sem-foto");
+            }
+        }
+
+        // Quando a foto carrega, ela também vira o fundo desfocado do cartão.
+        function carregou() {
+            caixa.style.setProperty("--foto-fundo", 'url("' + (img.currentSrc || img.src) + '")');
+        }
+
+        img.addEventListener("error", falhou);
+        img.addEventListener("load", carregou);
+        // Se o erro/carregamento aconteceu antes de este script rodar:
+        if (img.complete && img.naturalWidth === 0) falhou();
+        else if (img.complete) carregou();
+    });
+})();
+
+/* ===== 8) PAINEL ADMINISTRATIVO (admin.html) =====
+   Não há servidor nem banco de dados: o painel grava os arquivos de conteúdo
+   (dados.json, cidades.json e eventos.json) e as fotos dos eventos direto no
+   repositório do GitHub, pela API do GitHub e com um token de acesso. Cada
+   salvamento vira um commit e o GitHub Pages republica o site. */
+(function () {
+    "use strict";
+
+    const formLogin = document.getElementById("form-login");
+    const boxPainel = document.getElementById("box-painel");
+    if (!formLogin || !boxPainel) return;
+
+    const API = "https://api.github.com";
+    const PASTA_FOTOS = "img/eventos/";
+    const LADO_MAXIMO_FOTO = 1400; // px
+    const campo = function (id) {
+        return document.getElementById(id);
+    };
+
+    // Arquivos editados pelo painel. "obrigatorio": sem ele o painel não abre.
+    const ARQUIVOS = {
+        contato: { nome: ARQUIVO_DADOS, obrigatorio: false },
+        cidades: { nome: ARQUIVO_CIDADES, obrigatorio: true },
+        eventos: { nome: ARQUIVO_EVENTOS, obrigatorio: true },
+    };
+
+    // Tudo fica só em memória (nada em localStorage/cookies); recarregar a página descarta o token.
+    // arquivos.<tipo>: { sha, dados (objeto de trabalho), original (JSON salvo por último) }
+    const estado = vazio();
+
+    function vazio() {
+        return { repo: "", token: "", branch: "", cidadeAtual: "", arquivos: {} };
+    }
+
+    /* ---------- utilidades ---------- */
+    function paraBase64(texto) {
+        let binario = "";
+        new TextEncoder().encode(texto).forEach(function (b) {
+            binario += String.fromCharCode(b);
+        });
+        return btoa(binario);
+    }
+
+    function deBase64(base64) {
+        const binario = atob(base64.replace(/\s/g, ""));
+        return new TextDecoder().decode(Uint8Array.from(binario, function (c) {
+            return c.charCodeAt(0);
+        }));
+    }
+
+    function blobParaBase64(blob) {
+        return new Promise(function (resolve, reject) {
+            const leitor = new FileReader();
+            leitor.onload = function () {
+                resolve(String(leitor.result).split(",")[1]);
+            };
+            leitor.onerror = function () {
+                reject(new Error("Não foi possível ler a imagem."));
+            };
+            leitor.readAsDataURL(blob);
+        });
+    }
+
+    function serializar(objeto) {
+        return JSON.stringify(objeto, null, 2) + "\n";
+    }
+
+    function slug(texto) {
+        const base = String(texto || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+            .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40);
+        return base || "evento";
+    }
+
+    function el(tag, classe, texto) {
+        const e = document.createElement(tag);
+        if (classe) e.className = classe;
+        if (texto) e.textContent = texto;
+        return e;
+    }
+
+    function github(caminho, opcoes) {
+        const config = opcoes || {};
+        const cabecalhos = {
+            Accept: "application/vnd.github+json",
+            Authorization: "Bearer " + estado.token,
+            "X-GitHub-Api-Version": "2022-11-28",
+        };
+        if (config.body) cabecalhos["Content-Type"] = "application/json";
+        return fetch(API + caminho, { method: config.method || "GET", headers: cabecalhos, body: config.body });
+    }
+
+    // Mensagens: login usa #login-erro; cada aba usa #<aba>-sucesso e #<aba>-erro
+    function mensagemLogin(texto) {
+        campo("login-erro").textContent = texto;
+    }
+
+    function mensagem(aba, tipo, texto) {
+        campo(aba + "-sucesso").textContent = tipo === "sucesso" ? texto : "";
+        campo(aba + "-erro").textContent = tipo === "erro" ? texto : "";
+    }
+
+    function alternarTelas(logado) {
+        campo("box-login").classList.toggle("oculto", logado);
+        boxPainel.classList.toggle("oculto", !logado);
+    }
+
+    /* ---------- abas ---------- */
+    const abas = Array.from(boxPainel.querySelectorAll("[role='tab']"));
+
+    function selecionarAba(aba, comFoco) {
+        abas.forEach(function (outra) {
+            const ativa = outra === aba;
+            outra.setAttribute("aria-selected", String(ativa));
+            outra.tabIndex = ativa ? 0 : -1;
+            campo(outra.getAttribute("aria-controls")).hidden = !ativa;
+        });
+        if (comFoco) aba.focus();
+    }
+
+    abas.forEach(function (aba, i) {
+        aba.addEventListener("click", function () {
+            selecionarAba(aba, false);
+        });
+        aba.addEventListener("keydown", function (evento) {
+            const destinos = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: abas.length - 1 };
+            if (!(evento.key in destinos)) return;
+            evento.preventDefault();
+            selecionarAba(abas[(destinos[evento.key] + abas.length) % abas.length], true);
+        });
+    });
+
+    /* ---------- construtores de campos repetíveis ---------- */
+    function campoTexto(classe, valor, placeholder) {
+        const input = el("input", classe);
+        input.type = "text";
+        input.value = valor || "";
+        input.placeholder = placeholder || "";
+        input.setAttribute("aria-label", placeholder || "");
+        input.autocomplete = "off";
+        return input;
+    }
+
+    function botao(texto, classe, aoClicar) {
+        const b = el("button", "btn-salvar btn-mini " + classe, texto);
+        b.type = "button";
+        b.addEventListener("click", aoClicar);
+        return b;
+    }
+
+    function adicionarLinha(lista, par, rotuloPh, valorPh) {
+        const linha = el("div", "admin-linha");
+        linha.append(
+            campoTexto("admin-linha__rotulo", par.rotulo, rotuloPh),
+            campoTexto("admin-linha__valor", par.valor, valorPh),
+            botao("Remover", "btn-salvar--neutro", function () {
+                linha.remove();
+            })
+        );
+        lista.appendChild(linha);
+    }
+
+    function lerLinhas(lista) {
+        return Array.from(lista.querySelectorAll(":scope > .admin-linha")).map(function (linha) {
+            const campos = linha.querySelectorAll("input");
+            return { rotulo: campos[0].value.trim(), valor: campos[1].value.trim() };
+        }).filter(function (par) {
+            return par.valor;
+        });
+    }
+
+    /* ---------- aba CONTATO ---------- */
+    function preencherContato(contato) {
+        campo("edit-telefone").value = contato.telefone || "";
+        campo("edit-email").value = contato.email || "";
+        campo("edit-instagram").value = contato.instagram || "";
+        campo("edit-facebook").value = contato.facebook || "";
+    }
+
+    function lerContato() {
+        const contato = {
+            telefone: campo("edit-telefone").value.trim(),
+            email: campo("edit-email").value.trim(),
+            instagram: campo("edit-instagram").value.trim(),
+            facebook: campo("edit-facebook").value.trim(),
+        };
+        Object.keys(contato).forEach(function (chave) {
+            if (!contato[chave]) delete contato[chave];
+        });
+        return contato;
+    }
+
+    /* ---------- aba CIDADES ---------- */
+    function adicionarDestaque(destaque) {
+        const item = el("div", "admin-destaque");
+        const nome = campoTexto("admin-destaque__nome", destaque.nome, "Nome do atrativo");
+        const descricao = el("textarea", "admin-destaque__descricao");
+        descricao.value = destaque.descricao || "";
+        descricao.placeholder = "Descrição (opcional; separe parágrafos com uma linha em branco)";
+        descricao.setAttribute("aria-label", "Descrição do atrativo");
+
+        const detalhes = el("div", "admin-destaque__detalhes");
+        (destaque.detalhes || []).forEach(function (par) {
+            adicionarLinha(detalhes, par, "Rótulo (ex.: Telefone)", "Valor");
+        });
+
+        const acoes = el("div", "admin-acoes");
+        acoes.append(
+            botao("+ Detalhe (endereço, telefone, horário…)", "btn-salvar--neutro", function () {
+                adicionarLinha(detalhes, {}, "Rótulo (ex.: Telefone)", "Valor");
+            }),
+            botao("Remover atrativo", "btn-salvar--neutro", function () {
+                item.remove();
+            })
+        );
+        item.append(nome, descricao, detalhes, acoes);
+        campo("lista-destaques").appendChild(item);
+    }
+
+    function lerDestaques() {
+        return Array.from(campo("lista-destaques").querySelectorAll(":scope > .admin-destaque")).map(function (item) {
+            const destaque = { nome: item.querySelector(".admin-destaque__nome").value.trim() };
+            const descricao = item.querySelector(".admin-destaque__descricao").value.trim();
+            const detalhes = lerLinhas(item.querySelector(".admin-destaque__detalhes"));
+            if (descricao) destaque.descricao = descricao;
+            if (detalhes.length) destaque.detalhes = detalhes;
+            return destaque;
+        }).filter(function (destaque) {
+            return destaque.nome;
+        });
+    }
+
+    function preencherCidade(slugCidade) {
+        const cidade = estado.arquivos.cidades.dados.cidades[slugCidade] || {};
+        estado.cidadeAtual = slugCidade;
+
+        campo("edit-cidade-nome").value = cidade.nome || "";
+        campo("edit-cidade-slogan").value = cidade.slogan || "";
+        campo("edit-cidade-desc").value = cidade.descricao || "";
+        campo("edit-cidade-info").value = cidade.informacoes || "";
+        campo("edit-cidade-mapa").value = cidade.mapa || "";
+
+        ["lista-dados", "lista-destaques", "lista-contato"].forEach(function (id) {
+            campo(id).textContent = "";
+        });
+        (cidade.dados || []).forEach(function (par) {
+            adicionarLinha(campo("lista-dados"), par, "Rótulo (ex.: Praia)", "Valor (ex.: Pôr do Sol)");
+        });
+        (cidade.destaques || []).forEach(adicionarDestaque);
+        (cidade.contato || []).forEach(function (par) {
+            adicionarLinha(campo("lista-contato"), par, "Rótulo (ex.: Telefone)", "Valor");
+        });
+    }
+
+    function lerCidade() {
+        return {
+            nome: campo("edit-cidade-nome").value.trim(),
+            slogan: campo("edit-cidade-slogan").value.trim(),
+            descricao: campo("edit-cidade-desc").value.trim(),
+            dados: lerLinhas(campo("lista-dados")),
+            destaques: lerDestaques(),
+            informacoes: campo("edit-cidade-info").value.trim(),
+            contato: lerLinhas(campo("lista-contato")),
+            mapa: campo("edit-cidade-mapa").value.trim(),
+        };
+    }
+
+    // Guarda no rascunho a cidade que está na tela
+    function guardarCidadeAtual() {
+        if (!estado.cidadeAtual) return;
+        estado.arquivos.cidades.dados.cidades[estado.cidadeAtual] = lerCidade();
+    }
+
+    /* ---------- aba EVENTOS ---------- */
+    function rotuloComCampo(texto, elementoCampo) {
+        const rotulo = el("label", "admin-evento__campo");
+        rotulo.append(el("span", "", texto), elementoCampo);
+        return rotulo;
+    }
+
+    function textarea(classe, valor) {
+        const t = el("textarea", classe);
+        t.value = valor || "";
+        return t;
+    }
+
+    function atualizarPreview(item) {
+        const img = item.querySelector(".admin-evento__preview");
+        const vazio = item.querySelector(".admin-evento__sem-foto");
+        const origem = item.fotoPrevia || item.dataset.imagem || "";
+        img.hidden = !origem;
+        vazio.hidden = !!origem;
+        if (origem) img.src = origem;
+        item.querySelector(".admin-evento__remover-foto").hidden = !origem;
+    }
+
+    // Reduz a foto (lado maior = LADO_MAXIMO_FOTO) e converte para JPEG
+    function prepararFoto(arquivo) {
+        return new Promise(function (resolve, reject) {
+            const url = URL.createObjectURL(arquivo);
+            const img = new Image();
+            img.onload = function () {
+                URL.revokeObjectURL(url);
+                const escala = Math.min(1, LADO_MAXIMO_FOTO / Math.max(img.naturalWidth, img.naturalHeight));
+                const tela = document.createElement("canvas");
+                tela.width = Math.max(1, Math.round(img.naturalWidth * escala));
+                tela.height = Math.max(1, Math.round(img.naturalHeight * escala));
+                const contexto = tela.getContext("2d");
+                contexto.fillStyle = "#fff";
+                contexto.fillRect(0, 0, tela.width, tela.height);
+                contexto.drawImage(img, 0, 0, tela.width, tela.height);
+                tela.toBlob(function (blob) {
+                    if (blob) resolve(blob);
+                    else reject(new Error("Não foi possível processar a foto."));
+                }, "image/jpeg", 0.85);
+            };
+            img.onerror = function () {
+                URL.revokeObjectURL(url);
+                reject(new Error("O arquivo escolhido não é uma imagem válida."));
+            };
+            img.src = url;
+        });
+    }
+
+    function adicionarEvento(ev) {
+        const item = el("div", "admin-evento");
+        item.dataset.imagem = ev.imagem || "";
+        item.fotoNova = null; // foto escolhida, ainda não enviada
+        item.fotoPrevia = "";
+
+        const cabecalho = el("div", "admin-evento__cab");
+        const nomeCab = el("strong", "admin-evento__nome", ev.titulo || "Novo evento");
+        const controles = el("div", "admin-acoes");
+        controles.append(
+            botao("↑ Subir", "btn-salvar--neutro", function () {
+                const anterior = item.previousElementSibling;
+                if (anterior) anterior.before(item);
+            }),
+            botao("↓ Descer", "btn-salvar--neutro", function () {
+                const proximo = item.nextElementSibling;
+                if (proximo) proximo.after(item);
+            }),
+            botao("Remover evento", "btn-salvar--neutro", function () {
+                item.remove();
+            })
+        );
+        cabecalho.append(nomeCab, controles);
+
+        // Foto
+        const foto = el("div", "admin-evento__foto");
+        const preview = el("img", "admin-evento__preview");
+        preview.alt = "Prévia da foto do evento";
+        const semFoto = el("div", "admin-evento__sem-foto", "Sem foto");
+        const entrada = el("input", "admin-evento__arquivo");
+        entrada.type = "file";
+        entrada.accept = "image/*";
+        entrada.setAttribute("aria-label", "Escolher foto do evento");
+        const removerFoto = botao("Remover foto", "btn-salvar--neutro admin-evento__remover-foto", function () {
+            item.fotoNova = null;
+            if (item.fotoPrevia) URL.revokeObjectURL(item.fotoPrevia);
+            item.fotoPrevia = "";
+            item.dataset.imagem = "";
+            entrada.value = "";
+            atualizarPreview(item);
+        });
+        entrada.addEventListener("change", async function () {
+            const arquivo = entrada.files && entrada.files[0];
+            if (!arquivo) return;
+            try {
+                const blob = await prepararFoto(arquivo);
+                if (item.fotoPrevia) URL.revokeObjectURL(item.fotoPrevia);
+                item.fotoNova = blob;
+                item.fotoPrevia = URL.createObjectURL(blob);
+                atualizarPreview(item);
+                mensagem("eventos", "", "");
+            } catch (erro) {
+                entrada.value = "";
+                mensagem("eventos", "erro", erro.message);
+            }
+        });
+        foto.append(preview, semFoto, entrada, removerFoto);
+
+        // Campos de texto
+        const titulo = campoTexto("ev-titulo", ev.titulo, "");
+        titulo.addEventListener("input", function () {
+            nomeCab.textContent = titulo.value.trim() || "Novo evento";
+        });
+        const campos = el("div", "admin-evento__campos");
+        campos.append(
+            rotuloComCampo("Categoria (ex.: Pesca esportiva)", campoTexto("ev-categoria", ev.categoria, "")),
+            rotuloComCampo("Título", titulo),
+            rotuloComCampo("Data e horário", campoTexto("ev-data", ev.data, "")),
+            rotuloComCampo("Local", campoTexto("ev-local", ev.local, "")),
+            rotuloComCampo("Descrição", textarea("ev-descricao admin-evento__descricao", ev.descricao)),
+            rotuloComCampo("Link de redirecionamento (https://…)", campoTexto("ev-link", ev.link, "")),
+            rotuloComCampo("Texto do link (ex.: Ver no Instagram)", campoTexto("ev-texto-link", ev.textoLink, "")),
+            rotuloComCampo("Texto alternativo da foto (para acessibilidade)", campoTexto("ev-alt", ev.alt, ""))
+        );
+
+        item.append(cabecalho, foto, campos);
+        campo("lista-eventos").appendChild(item);
+        atualizarPreview(item);
+    }
+
+    function preencherEventos(eventos) {
+        campo("lista-eventos").textContent = "";
+        eventos.forEach(adicionarEvento);
+    }
+
+    function lerEvento(item) {
+        const valor = function (classe) {
+            return item.querySelector("." + classe).value.trim();
+        };
+        const ev = {
+            categoria: valor("ev-categoria"),
+            imagem: item.dataset.imagem,
+            alt: valor("ev-alt"),
+            titulo: valor("ev-titulo"),
+            data: valor("ev-data"),
+            local: valor("ev-local"),
+            descricao: valor("ev-descricao"),
+            link: valor("ev-link"),
+            textoLink: valor("ev-texto-link"),
+        };
+        return ev.titulo ? ev : null;
+    }
+
+    async function enviarFoto(blob, titulo) {
+        const caminho = PASTA_FOTOS + slug(titulo) + "-" + Date.now() + ".jpg";
+        const resposta = await github("/repos/" + estado.repo + "/contents/" + caminho, {
+            method: "PUT",
+            body: JSON.stringify({
+                message: "Adiciona foto de evento pelo painel administrativo",
+                content: await blobParaBase64(blob),
+                branch: estado.branch,
+            }),
+        });
+        if (!resposta.ok) throw new Error("Não foi possível enviar a foto (erro " + resposta.status + ").");
+        return caminho;
+    }
+
+    /* ---------- leitura e gravação no GitHub ---------- */
+    async function lerArquivo(nome) {
+        const resposta = await github(
+            "/repos/" + estado.repo + "/contents/" + nome + "?ref=" + encodeURIComponent(estado.branch)
+        );
+        if (resposta.status === 404) return null;
+        if (!resposta.ok) throw new Error("Não foi possível ler " + nome + " (erro " + resposta.status + ").");
+
+        const arquivo = await resposta.json();
+        try {
+            return { sha: arquivo.sha, dados: JSON.parse(deBase64(arquivo.content)) };
+        } catch (erro) {
+            throw new Error(nome + " está com formato inválido no repositório.");
+        }
+    }
+
+    async function gravarArquivo(nome, dados, sha) {
+        const corpo = {
+            message: "Atualiza " + nome + " pelo painel administrativo",
+            content: paraBase64(serializar(dados)),
+            branch: estado.branch,
+        };
+        if (sha) corpo.sha = sha;
+
+        const resposta = await github("/repos/" + estado.repo + "/contents/" + nome, {
+            method: "PUT",
+            body: JSON.stringify(corpo),
+        });
+        if (resposta.status === 409 || resposta.status === 422) {
+            throw new Error("O arquivo " + nome + " foi alterado por outra pessoa. Saia, entre novamente e refaça a edição.");
+        }
+        if (resposta.status === 401 || resposta.status === 403 || resposta.status === 404) {
+            throw new Error("Sem permissão para gravar. Confira se o token tem acesso de escrita em \"Contents\".");
+        }
+        if (!resposta.ok) throw new Error("Falha ao salvar " + nome + " (erro " + resposta.status + ").");
+        return (await resposta.json()).content.sha;
+    }
+
+    // Grava o arquivo do tipo informado, se algo mudou. Retorna true quando gravou.
+    async function gravarSeMudou(tipo) {
+        const arquivo = estado.arquivos[tipo];
+        if (serializar(arquivo.dados) === arquivo.original) return false;
+        arquivo.sha = await gravarArquivo(ARQUIVOS[tipo].nome, arquivo.dados, arquivo.sha);
+        arquivo.original = serializar(arquivo.dados);
+        return true;
+    }
+
+    // Executa o salvamento de uma aba com bloqueio do botão e mensagens padronizadas
+    async function salvarAba(aba, formulario, preparar) {
+        mensagem(aba, "", "");
+        const botaoSalvar = formulario.querySelector("button[type='submit']");
+        botaoSalvar.disabled = true;
+        try {
+            const mudou = await preparar();
+            mensagem(aba, "sucesso", mudou
+                ? "Alterações salvas! O site é atualizado em cerca de 1 minuto."
+                : "Nenhuma alteração para salvar.");
+        } catch (erro) {
+            mensagem(aba, "erro", erro.message || "Falha ao salvar.");
+        } finally {
+            botaoSalvar.disabled = false;
+        }
+    }
+
+    async function salvarContato(evento) {
+        evento.preventDefault();
+        await salvarAba("contato", campo("form-contato"), function () {
+            estado.arquivos.contato.dados.contato = lerContato();
+            return gravarSeMudou("contato");
+        });
+    }
+
+    async function salvarCidades(evento) {
+        evento.preventDefault();
+        await salvarAba("cidades", campo("form-cidades"), function () {
+            guardarCidadeAtual();
+            return gravarSeMudou("cidades");
+        });
+    }
+
+    async function salvarEventos(evento) {
+        evento.preventDefault();
+        await salvarAba("eventos", campo("form-eventos"), async function () {
+            const eventos = [];
+            for (const item of Array.from(campo("lista-eventos").children)) {
+                const ev = lerEvento(item);
+                if (!ev) continue;
+                if (item.fotoNova) {
+                    ev.imagem = await enviarFoto(item.fotoNova, ev.titulo);
+                    item.dataset.imagem = ev.imagem;
+                    item.fotoNova = null;
+                }
+                eventos.push(ev);
+            }
+            estado.arquivos.eventos.dados.eventos = eventos;
+            return gravarSeMudou("eventos");
+        });
+    }
+
+    /* ---------- entrar e sair ---------- */
+    async function entrar(evento) {
+        evento.preventDefault();
+        mensagemLogin("");
+
+        const repo = campo("admin-repo").value.trim().replace(/^https?:\/\/github\.com\//, "").replace(/\.git$/, "").replace(/\/$/, "");
+        const token = campo("admin-token").value.trim();
+        if (!/^[\w.\-]+\/[\w.\-]+$/.test(repo)) {
+            mensagemLogin("Informe o repositório no formato usuario/repositorio.");
+            return;
+        }
+
+        const botaoEntrar = formLogin.querySelector("button[type='submit']");
+        botaoEntrar.disabled = true;
+        estado.repo = repo;
+        estado.token = token;
+
+        try {
+            const resposta = await github("/repos/" + repo);
+            if (resposta.status === 401) throw new Error("Token inválido ou expirado.");
+            if (resposta.status === 404) throw new Error("Repositório não encontrado, ou o token não tem acesso a ele.");
+            if (!resposta.ok) throw new Error("Não foi possível acessar o GitHub (erro " + resposta.status + ").");
+
+            const info = await resposta.json();
+            if (info.permissions && info.permissions.push === false) {
+                throw new Error("Este token não tem permissão de escrita no repositório.");
+            }
+            estado.branch = info.default_branch;
+
+            const leituras = {};
+            for (const tipo of Object.keys(ARQUIVOS)) {
+                leituras[tipo] = await lerArquivo(ARQUIVOS[tipo].nome);
+                if (!leituras[tipo] && ARQUIVOS[tipo].obrigatorio) {
+                    throw new Error(ARQUIVOS[tipo].nome + " não foi encontrado no repositório. Envie esse arquivo junto com o site.");
+                }
+            }
+
+            const dadosContato = { contato: (leituras.contato && leituras.contato.dados.contato) || {} };
+            const dadosCidades = { cidades: leituras.cidades.dados.cidades || {} };
+            const dadosEventos = { eventos: leituras.eventos.dados.eventos || [] };
+            estado.arquivos = {
+                contato: { sha: leituras.contato ? leituras.contato.sha : null, dados: dadosContato, original: serializar(dadosContato) },
+                cidades: { sha: leituras.cidades.sha, dados: dadosCidades, original: serializar(dadosCidades) },
+                eventos: { sha: leituras.eventos.sha, dados: dadosEventos, original: serializar(dadosEventos) },
+            };
+
+            campo("admin-token").value = "";
+            preencherContato(dadosContato.contato);
+            preencherCidade(campo("select-cidade").value);
+            preencherEventos(dadosEventos.eventos);
+            selecionarAba(abas[0], false);
+            alternarTelas(true);
+        } catch (erro) {
+            Object.assign(estado, vazio());
+            mensagemLogin(erro.message || "Falha ao entrar.");
+        } finally {
+            botaoEntrar.disabled = false;
+        }
+    }
+
+    function sair() {
+        Object.assign(estado, vazio());
+        ["form-contato", "form-cidades", "form-eventos"].forEach(function (id) {
+            campo(id).reset();
+        });
+        campo("lista-eventos").textContent = "";
+        formLogin.reset();
+        campo("admin-repo").value = REPOSITORIO_PADRAO;
+        mensagemLogin("");
+        alternarTelas(false);
+    }
+
+    /* ---------- eventos da página ---------- */
+    campo("admin-repo").value = REPOSITORIO_PADRAO;
+    formLogin.addEventListener("submit", entrar);
+    campo("form-contato").addEventListener("submit", salvarContato);
+    campo("form-cidades").addEventListener("submit", salvarCidades);
+    campo("form-eventos").addEventListener("submit", salvarEventos);
+    campo("btn-logout").addEventListener("click", sair);
+
+    campo("select-cidade").addEventListener("change", function (evento) {
+        guardarCidadeAtual();
+        preencherCidade(evento.target.value);
+    });
+    campo("btn-add-dado").addEventListener("click", function () {
+        adicionarLinha(campo("lista-dados"), {}, "Rótulo (ex.: Praia)", "Valor (ex.: Pôr do Sol)");
+    });
+    campo("btn-add-destaque").addEventListener("click", function () {
+        adicionarDestaque({});
+    });
+    campo("btn-add-contato").addEventListener("click", function () {
+        adicionarLinha(campo("lista-contato"), {}, "Rótulo (ex.: Telefone)", "Valor");
+    });
+    campo("btn-add-evento").addEventListener("click", function () {
+        adicionarEvento({});
+        const itens = campo("lista-eventos").children;
+        itens[itens.length - 1].querySelector(".ev-titulo").focus();
+    });
+})();
