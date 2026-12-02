@@ -1,0 +1,306 @@
+{
+  "bacias": [
+    {
+      "nome": "Rio Paraná e Rio Tietê",
+      "icone": "water",
+      "imagem": "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80",
+      "descricao": "As principais bacias de navegação e pesca de grande porte da região concentram grande variedade de peixes nobres e de couro:",
+      "especies": [
+        {
+          "nome": "Barbado",
+          "slug": "barbado"
+        },
+        {
+          "nome": "Corvina",
+          "slug": "corvina"
+        },
+        {
+          "nome": "Dourado",
+          "slug": "dourado"
+        },
+        {
+          "nome": "Lambaris",
+          "slug": "lambari"
+        },
+        {
+          "nome": "Mandi Guaçu",
+          "slug": "mandi-guacu"
+        },
+        {
+          "nome": "Pacu Caranha",
+          "slug": "pacu-caranha"
+        },
+        {
+          "nome": "Pacu-Prata",
+          "slug": "pacu-prata"
+        },
+        {
+          "nome": "Piapara",
+          "slug": "piapara"
+        },
+        {
+          "nome": "Piau",
+          "slug": "piau"
+        },
+        {
+          "nome": "Piracanjuba",
+          "slug": "piracanjuba"
+        },
+        {
+          "nome": "Piranha",
+          "slug": "piranha"
+        },
+        {
+          "nome": "Porquinho",
+          "slug": "porquinho"
+        },
+        {
+          "nome": "Tucunaré",
+          "slug": "tucunare"
+        },
+        {
+          "nome": "Traíra",
+          "slug": "traira"
+        }
+      ]
+    },
+    {
+      "nome": "Rio São José dos Dourados",
+      "icone": "waves",
+      "imagem": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
+      "descricao": "Corredeiras límpidas e braços de rio perfeitos para a prática da pesca esportiva e ecoturismo:",
+      "especies": [
+        {
+          "nome": "Corvina",
+          "slug": "corvina"
+        },
+        {
+          "nome": "Dourado Cachorro",
+          "slug": "dourado-cachorro"
+        },
+        {
+          "nome": "Lambaris",
+          "slug": "lambari"
+        },
+        {
+          "nome": "Pacu Caranha",
+          "slug": "pacu-caranha"
+        },
+        {
+          "nome": "Pacu Prata",
+          "slug": "pacu-prata"
+        },
+        {
+          "nome": "Piau",
+          "slug": "piau"
+        },
+        {
+          "nome": "Porquinho",
+          "slug": "porquinho"
+        },
+        {
+          "nome": "Tilápias",
+          "slug": "tilapia"
+        },
+        {
+          "nome": "Tucunaré",
+          "slug": "tucunare"
+        },
+        {
+          "nome": "Traíra",
+          "slug": "traira"
+        }
+      ]
+    },
+    {
+      "nome": "Rio Grandinho e Rio Pântano",
+      "icone": "sailing",
+      "imagem": "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1200&q=80",
+      "descricao": "Afluentes preservados e calmos que alimentam a rica biodiversidade aquática da rota:",
+      "especies": [
+        {
+          "nome": "Corvina",
+          "slug": "corvina"
+        },
+        {
+          "nome": "Dourado Cachorro",
+          "slug": "dourado-cachorro"
+        },
+        {
+          "nome": "Pacu Prata",
+          "slug": "pacu-prata"
+        },
+        {
+          "nome": "Piau",
+          "slug": "piau"
+        },
+        {
+          "nome": "Piranha",
+          "slug": "piranha"
+        },
+        {
+          "nome": "Porquinho",
+          "slug": "porquinho"
+        },
+        {
+          "nome": "Tilápias",
+          "slug": "tilapia"
+        },
+        {
+          "nome": "Tucunaré",
+          "slug": "tucunare"
+        },
+        {
+          "nome": "Traíra",
+          "slug": "traira"
+        }
+      ]
+    }
+  ],
+  "especies": [
+    {
+      "slug": "dourado",
+      "nome": "Dourado",
+      "cientifico": "Salminus brasiliensis",
+      "selo": "Predador de topo",
+      "descricao": "Um dos maiores peixes de escamas da América do Sul: pode passar de 1 metro e de 30 kg. O nome vem do brilho dourado do corpo. É um predador que se alimenta de outros peixes e um dos troféus mais cobiçados da pesca esportiva.",
+      "onde": "Bacias dos rios Paraná, Paraguai e Uruguai.",
+      "foto": ""
+    },
+    {
+      "slug": "dourado-cachorro",
+      "nome": "Dourado Cachorro",
+      "cientifico": "identificação científica não confirmada",
+      "selo": "Nome regional",
+      "descricao": "Nome popular usado na região nos levantamentos do Pantanal Paulista. Não encontramos fonte científica que ligue este nome a uma espécie específica, então preferimos não arriscar um nome científico nem uma descrição. A informação poderá ser corrigida quando houver fonte confiável.",
+      "onde": "Citado para o Rio São José dos Dourados e para os rios Grandinho e Pântano.",
+      "foto": ""
+    },
+    {
+      "slug": "pacu-caranha",
+      "nome": "Pacu Caranha",
+      "cientifico": "Piaractus mesopotamicus",
+      "selo": "Quase ameaçado (IUCN)",
+      "descricao": "Peixe robusto, de corpo alto e achatado, cinza-escuro a prateado, com o peito amarelado. Adulto, entra nas matas alagadas para comer frutos e sementes que caem das árvores. Chega a cerca de 50 cm e até 20 kg e é muito usado em pesca esportiva e piscicultura.",
+      "onde": "Bacia Paraguai-Paraná.",
+      "foto": ""
+    },
+    {
+      "slug": "pacu-prata",
+      "nome": "Pacu-Prata",
+      "cientifico": "gênero Myloplus (e parentes)",
+      "selo": "Nome popular amplo",
+      "descricao": "“Pacu-prata” é um nome popular dado a pacus de corpo prateado e achatado, e não a uma única espécie. Em estudo recente com a bacia do Prata (Paraná e Paraguai), só duas espécies do gênero Myloplus foram reconhecidas: M. tiete e M. levis. Ambas têm descrições antigas e muito parecidas entre si.",
+      "onde": "Bacia do Prata (Paraná-Paraguai).",
+      "foto": ""
+    },
+    {
+      "slug": "piapara",
+      "nome": "Piapara",
+      "cientifico": "Megaleporinus elongatus",
+      "selo": "Peixe de piracema",
+      "descricao": "Peixe de corpo alongado da família dos piaus, que migra rio acima para se reproduzir (potamódromo). Pode chegar a cerca de 50 cm. Está classificado como “pouco preocupante” pela IUCN.",
+      "onde": "Bacias do Paraná e do Prata, segundo o FishBase.",
+      "foto": ""
+    },
+    {
+      "slug": "piau",
+      "nome": "Piau",
+      "cientifico": "gêneros Leporinus e Megaleporinus",
+      "selo": "Nome popular amplo",
+      "descricao": "“Piau” (ou “piava”) é o nome popular de vários peixes de corpo alongado, muitos com manchas escuras, da família Anostomidae. O nome “piavuçu”, por exemplo, indica um piau grande. Por isso, o piau do seu rio pode ser de espécies diferentes das de outro rio.",
+      "onde": "Alto rio Paraná (para o piavuçu, Megaleporinus piavussu, endêmico do alto Paraná).",
+      "foto": ""
+    },
+    {
+      "slug": "lambari",
+      "nome": "Lambaris",
+      "cientifico": "gênero Astyanax e parentes",
+      "selo": "Nome popular amplo",
+      "descricao": "Peixes pequenos, de cardume, muito comuns em rios e lagoas. São a base da cadeia alimentar: alimentam peixes maiores, como a traíra. “Lambari” cobre muitas espécies, sobretudo do gênero Astyanax.",
+      "onde": "Presente em quase todos os rios da região.",
+      "foto": ""
+    },
+    {
+      "slug": "barbado",
+      "nome": "Barbado",
+      "cientifico": "bagres de barbilhões longos (família Pimelodidae)",
+      "selo": "Nome popular amplo",
+      "descricao": "Nome popular de bagres da família Pimelodidae, reconhecidos pelos barbilhões compridos perto da boca. Esses peixes de couro vivem perto do fundo. Como o nome muda de rio para rio, o FishBase é usado aqui como referência de uma espécie parente (Pimelodus maculatus).",
+      "onde": "Bacia do Paraná.",
+      "foto": ""
+    },
+    {
+      "slug": "mandi-guacu",
+      "nome": "Mandi Guaçu",
+      "cientifico": "identificação científica não confirmada",
+      "selo": "Nome regional",
+      "descricao": "Nome regional citado no levantamento das bacias da região. Ainda não há informação confirmada sobre esta espécie, então preferimos não colocar nome científico nem descrição. A informação poderá ser completada quando houver fonte confiável.",
+      "onde": "Citado para o Rio Paraná e o Rio Tietê.",
+      "foto": ""
+    },
+    {
+      "slug": "corvina",
+      "nome": "Corvina",
+      "cientifico": "Plagioscion squamosissimus",
+      "selo": "Não nativa do alto Paraná",
+      "descricao": "Chamada de pescada em partes da Amazônia, é predadora e come peixes. Chega a cerca de 80 cm. Sua origem é amazônica e do Orinoco: no alto rio Paraná ela é considerada não nativa, introduzida por sua importância comercial.",
+      "onde": "Amazonas, Orinoco, Paraná, Paraguai e São Francisco (hoje espalhada por reservatórios).",
+      "foto": ""
+    },
+    {
+      "slug": "piracanjuba",
+      "nome": "Piracanjuba",
+      "cientifico": "Brycon orbignyanus",
+      "selo": "Criticamente em perigo — pesca proibida",
+      "descricao": "O nome vem do tupi e quer dizer “peixe de cabeça amarela”. É uma espécie migratória, só encontrada nas bacias do Paraná e do Uruguai, com carne rosada. A população caiu pelo menos 80% em 30 anos, sobretudo por causa das barragens. Hoje está na lista nacional de espécies ameaçadas: capturar, transportar e vender exemplares silvestres é proibido.",
+      "onde": "Bacias dos rios Paraná e Uruguai.",
+      "foto": ""
+    },
+    {
+      "slug": "piranha",
+      "nome": "Piranha",
+      "cientifico": "Serrasalmus maculatus (piranha-amarela)",
+      "selo": "Cuidado ao entrar na água",
+      "descricao": "A piranha-amarela vive em pequenos grupos, perto da vegetação, e come principalmente pedaços de nadadeiras e músculo de outros peixes. Chega a cerca de 26 cm. Costuma haver mordidas em banhistas em represas na época de reprodução, quando os adultos defendem os ninhos e os filhotes.",
+      "onde": "Bacias amazônica e Paraguai-Paraná.",
+      "foto": ""
+    },
+    {
+      "slug": "porquinho",
+      "nome": "Porquinho",
+      "cientifico": "identificação científica não confirmada",
+      "selo": "Nome regional",
+      "descricao": "Nome regional usado nos levantamentos das bacias da região. Não encontramos fonte científica que ligue este nome a uma única espécie, então não colocamos nome científico nem descrição inventada. A informação poderá ser completada quando houver fonte confiável.",
+      "onde": "Citado para as três bacias da região.",
+      "foto": ""
+    },
+    {
+      "slug": "tucunare",
+      "nome": "Tucunaré",
+      "cientifico": "Cichla kelberi e Cichla piquiti",
+      "selo": "Introduzido",
+      "descricao": "Peixe amazônico, lutador, muito procurado na pesca esportiva. Nos rios e represas da bacia do Paraná ele foi introduzido: estudos genéticos confirmaram duas espécies, o tucunaré-amarelo (C. kelberi) e o tucunaré-azul (C. piquiti), e também híbridos entre elas.",
+      "onde": "Nativo da Amazônia; introduzido na bacia do Paraná.",
+      "foto": ""
+    },
+    {
+      "slug": "traira",
+      "nome": "Traíra",
+      "cientifico": "Hoplias malabaricus",
+      "selo": "Pouco preocupante (IUCN)",
+      "descricao": "Predadora de emboscada, de corpo alongado e dentes fortes, que passa o dia entre a vegetação e caça à noite. Os machos cuidam do ninho mesmo depois de os ovos eclodirem. Chega a cerca de 65 cm e mais de 3 kg e é um peixe de pesca esportiva e comercial. Peixe vivo exige cuidado ao manusear: dentes afiados e corpo escorregadio.",
+      "onde": "Quase todas as bacias, da Costa Rica à Argentina.",
+      "foto": ""
+    },
+    {
+      "slug": "tilapia",
+      "nome": "Tilápia",
+      "cientifico": "Oreochromis niloticus (tilápia-do-nilo)",
+      "selo": "Introduzida (invasora)",
+      "descricao": "Origem africana. É a tilápia mais criada no mundo, mas em rios e represas brasileiras ela é espécie introduzida e pode competir com os peixes nativos. Por isso não deve ser solta em rios e lagoas.",
+      "onde": "Nativa da África e do Oriente Médio; introduzida em muitos países.",
+      "foto": ""
+    }
+  ]
+}
