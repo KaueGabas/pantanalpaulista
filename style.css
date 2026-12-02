@@ -1332,6 +1332,692 @@ section.eventos {
 
 .filtro__vazio { padding: 20px; font-size: 1.1rem; color: #3b4a2c; }
 
+/* ===== PÁGINA DE PEIXES (peixes.html): fundo/título da seção, bacias, guia das espécies e rodapé ===== */
+
+/* ----- Fundo bege (todas as seções abaixo do banner) -----
+   Vale para toda <section class="secao-conteudo">. Para uma seção nova
+   receber o fundo, basta colocar essa classe nela. O banner não tem a classe,
+   por isso mantém a foto dele. */
+.secao-conteudo {
+    background-image: url("img/back-bege.png");  /* imagem de fundo */
+    background-color: #f3ead7;                   /* cor mostrada enquanto a imagem carrega */
+    background-size: cover;                      /* cobre a seção toda, sem deixar vazios */
+    background-position: center;                 /* mantém o meio da imagem visível */
+    background-repeat: no-repeat;                /* não repete em mosaico */
+    background-attachment: fixed;                /* fundo parado enquanto a página rola (efeito parallax) */
+}
+
+/* ----- Título padrão das seções (CIDADES, INFORMAÇÕES E LOCALIZAÇÃO) ----- */
+.titulo-secao {
+    font-family: var(--fonte-principal);          /* fonte (tipo de letra) */
+    font-size: var(--titulo-tamanho);             /* tamanho da letra (aumentar = letra maior) */
+    font-weight: var(--titulo-peso);              /* espessura da letra (400 normal, 700 negrito) */
+    font-style: var(--titulo-estilo);             /* estilo da letra (italic = inclinada) */
+    letter-spacing: var(--titulo-espaco-letras);  /* espaço entre as letras */
+    color: var(--titulo-cor);                     /* cor do texto */
+    text-transform: uppercase;                    /* sempre em MAIÚSCULAS */
+    text-align: center;                           /* texto centralizado */
+    line-height: 1.1;                             /* títulos de 2 linhas ficam mais juntinhos */
+}
+
+
+/* ==========================================================================
+   10. PÁGINA DE PEIXES (peixes.html)
+   Bacias com as espécies de cada rio (etiquetas que levam ao guia) e o guia
+   das espécies: cartões com foto, nome científico, descrição e fontes.
+   ========================================================================== */
+.peixes-intro {
+    max-width: 760px;            /* largura máxima */
+    margin: 14px auto 0;         /* espaço FORA da caixa */
+    padding: 0 20px;             /* espaço DENTRO da caixa (aumentar = mais respiro) */
+    font-size: 1.1rem;           /* tamanho da letra (aumentar = letra maior) */
+    line-height: 1.6;            /* altura da linha (aumentar = linhas mais afastadas) */
+    text-align: center;          /* texto centralizado */
+    color: var(--verde-escuro);  /* cor do texto */
+}
+
+#peixes {
+    padding: 40px 20px 70px;  /* espaço DENTRO da caixa (aumentar = mais respiro) */
+}
+
+.peixes__conteudo {
+    max-width: 1100px;  /* largura máxima */
+    margin: 0 auto;     /* centraliza a caixa na horizontal */
+}
+
+/* ----- Bacia: cartão com foto de capa, título e etiquetas ----- */
+.bacia {
+    margin-top: 40px;                            /* espaço fora, em cima */
+    overflow: hidden;                            /* esconde o que passa da caixa */
+    background: rgba(255, 255, 255, 0.92);       /* fundo (cor e/ou imagem) */
+    border-top: 6px solid var(--laranja);        /* borda de cima */
+    border-radius: 18px;                         /* cantos arredondados (aumentar = mais redondo) */
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);  /* sombra da caixa */
+}
+
+.bacia__capa {
+    display: block;     /* ocupa a linha toda */
+    width: 100%;        /* largura (aumentar = mais largo) */
+    height: 220px;      /* altura (aumentar = mais alto) */
+    object-fit: cover;  /* foto preenche a caixa, cortando as sobras */
+}
+
+.bacia__corpo {
+    padding: 28px 32px 32px;  /* espaço DENTRO da caixa (aumentar = mais respiro) */
+}
+
+.bacia__cabecalho {
+    display: flex;                     /* itens lado a lado (flexbox) */
+    flex-wrap: wrap;                   /* itens quebram para a linha de baixo */
+    align-items: center;               /* itens centralizados na vertical */
+    justify-content: space-between;    /* itens espalhados, um em cada ponta */
+    gap: 12px;                         /* espaço entre os itens (aumentar = mais afastados) */
+    margin-bottom: 14px;               /* espaço fora, embaixo */
+    padding-bottom: 14px;              /* espaço interno, embaixo */
+    border-bottom: 2px solid #f3ead7;  /* borda de baixo */
+}
+
+.bacia__titulo {
+    display: flex;                          /* itens lado a lado (flexbox) */
+    align-items: center;                    /* itens centralizados na vertical */
+    gap: 12px;                              /* espaço entre os itens (aumentar = mais afastados) */
+    font-family: var(--fonte-titulo);       /* fonte (tipo de letra) */
+    font-size: clamp(1.4rem, 3vw, 1.8rem);  /* tamanho da letra (aumentar = letra maior) */
+    font-weight: 800;                       /* extra-negrito */
+    color: var(--verde);                    /* cor do texto */
+}
+
+.bacia__contagem {
+    padding: 6px 14px;                     /* espaço DENTRO da caixa (aumentar = mais respiro) */
+    font-size: 0.85rem;                    /* tamanho da letra (aumentar = letra maior) */
+    font-weight: 700;                      /* negrito */
+    color: var(--verde-escuro);            /* cor do texto */
+    background: rgba(251, 178, 48, 0.25);  /* fundo (cor e/ou imagem) */
+    border: 1px solid var(--laranja);      /* borda (espessura, estilo e cor) */
+    border-radius: 999px;                  /* formato de pílula (bordas totalmente redondas) */
+}
+
+.bacia__texto {
+    margin-bottom: 18px;  /* espaço fora, embaixo */
+    font-size: 1rem;      /* tamanho da letra (aumentar = letra maior) */
+    line-height: 1.6;     /* altura da linha (aumentar = linhas mais afastadas) */
+    color: #444;          /* cor do texto */
+}
+
+.bacia__etiquetas {
+    display: flex;     /* itens lado a lado (flexbox) */
+    flex-wrap: wrap;   /* itens quebram para a linha de baixo */
+    gap: 10px;         /* espaço entre os itens (aumentar = mais afastados) */
+    list-style: none;  /* sem bolinhas */
+}
+
+.etiqueta-peixe {
+    display: inline-flex;                                      /* flexbox que ocupa só o necessário */
+    align-items: center;                                       /* itens centralizados na vertical */
+    gap: 8px;                                                  /* espaço entre os itens (aumentar = mais afastados) */
+    padding: 9px 16px;                                         /* espaço DENTRO da caixa (aumentar = mais respiro) */
+    font-size: 0.95rem;                                        /* tamanho da letra (aumentar = letra maior) */
+    font-weight: 600;                                          /* semi-negrito */
+    color: var(--verde);                                       /* cor do texto */
+    text-decoration: none;                                     /* sem sublinhado */
+    background: #f0f4ee;                                       /* fundo (cor e/ou imagem) */
+    border: 1px solid #c2dbc0;                                 /* borda (espessura, estilo e cor) */
+    border-radius: 999px;                                      /* formato de pílula (bordas totalmente redondas) */
+    transition: background 0.2s ease, border-color 0.2s ease;  /* animação suave ao mudar */
+}
+
+a.etiqueta-peixe:hover,
+a.etiqueta-peixe:focus-visible {
+    background: var(--ambar);    /* fundo (cor e/ou imagem) */
+    border-color: var(--ambar);  /* cor da borda */
+    color: var(--tinta);         /* cor do texto */
+}
+
+/* Etiqueta sem página no guia (ainda sem informações). */
+span.etiqueta-peixe {
+    cursor: default;  /* formato do mouse ao passar por cima */
+    color: #5b6b5f;   /* cor do texto */
+}
+
+.etiqueta-peixe .material-symbols-rounded {
+    font-size: 18px;  /* tamanho da letra (aumentar = letra maior) */
+}
+
+/* ----- Guia das espécies ----- */
+.guia-especies__titulo {
+    margin: 70px 0 12px;  /* espaço FORA da caixa */
+}
+
+.guia-especies__aviso {
+    max-width: 760px;            /* largura máxima */
+    margin: 0 auto 36px;         /* espaço FORA da caixa */
+    padding: 0 20px;             /* espaço DENTRO da caixa (aumentar = mais respiro) */
+    text-align: center;          /* texto centralizado */
+    line-height: 1.6;            /* altura da linha (aumentar = linhas mais afastadas) */
+    color: var(--verde-escuro);  /* cor do texto */
+}
+
+.especies {
+    display: grid;                                                 /* itens em grade (linhas e colunas) */
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));  /* colunas da grade (quantas e de que tamanho) */
+    gap: 28px;                                                     /* espaço entre os itens (aumentar = mais afastados) */
+    list-style: none;                                              /* sem bolinhas */
+}
+
+.especie {
+    display: flex;                               /* itens lado a lado (flexbox) */
+    flex-direction: column;                      /* itens empilhados */
+    overflow: hidden;                            /* esconde o que passa da caixa */
+    scroll-margin-top: 110px;                    /* o cabeçalho fixo não cobre o cartão ao clicar na etiqueta */
+    background: rgba(255, 255, 255, 0.92);       /* fundo (cor e/ou imagem) */
+    border-radius: 16px;                         /* cantos arredondados (aumentar = mais redondo) */
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);  /* sombra da caixa */
+}
+
+.especie:target {
+    outline: 3px solid var(--ambar);  /* contorno de foco */
+    outline-offset: 3px;              /* distância do contorno */
+}
+
+.especie__foto {
+    position: relative;                                     /* referência para filhos "absolute" */
+    aspect-ratio: 16 / 10;                                  /* proporção da caixa (largura / altura) */
+    overflow: hidden;                                       /* esconde o que passa da caixa (o fundo desfocado) */
+    isolation: isolate;                                     /* o fundo desfocado fica preso dentro da caixa */
+    background: linear-gradient(135deg, #dcebd5, #f3ead7);  /* fundo enquanto a foto não carrega */
+    border-bottom: 1px solid rgba(22, 56, 8, 0.08);         /* linha fina separando foto e texto */
+}
+
+/* Fundo desfocado: a própria foto, ampliada e borrada, preenche as sobras
+   para o peixe aparecer INTEIRO (sem cortar cabeça nem cauda).
+   O index.js coloca a foto na variável --foto-fundo quando ela carrega. */
+.especie__foto::before {
+    content: "";
+    position: absolute;                                 /* solto, posicionado dentro do pai */
+    inset: -24px;                                       /* passa um pouco das bordas (esconde a borda do desfoque) */
+    z-index: -1;                                        /* fica atrás da foto */
+    background: var(--foto-fundo, none) center / cover no-repeat;
+    filter: blur(18px) saturate(1.15) brightness(0.92); /* desfoque (aumentar = mais borrado) */
+    opacity: 0.75;                                      /* força do fundo (0 = some, 1 = total) */
+}
+
+.especie__foto img {
+    display: block;                        /* ocupa a linha toda */
+    width: 100%;                           /* largura (aumentar = mais largo) */
+    height: 100%;                          /* altura (aumentar = mais alto) */
+    object-fit: contain;                   /* foto inteira dentro da caixa, sem cortar o peixe */
+    object-position: center;               /* foto centralizada */
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.18)); /* sombra suave em volta da foto */
+    transition: transform 0.35s ease;      /* animação do zoom ao passar o mouse */
+}
+
+/* Zoom leve ao passar o mouse sobre o cartão. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .especie:hover .especie__foto img {
+        transform: scale(1.04);  /* zoom (aumentar = mais zoom) */
+    }
+}
+
+/* Quando a foto não carrega, o JS esconde a <img> e mostra o ícone. */
+.especie__foto-vazia {
+    position: absolute;          /* solto, posicionado dentro do pai */
+    inset: 0;                    /* distância das 4 bordas */
+    display: none;               /* escondido */
+    flex-direction: column;      /* itens empilhados */
+    align-items: center;         /* itens centralizados na vertical */
+    justify-content: center;     /* itens centralizados na horizontal */
+    gap: 6px;                    /* espaço entre os itens (aumentar = mais afastados) */
+    color: var(--verde-escuro);  /* cor do texto */
+    font-size: 0.85rem;          /* tamanho da letra (aumentar = letra maior) */
+    font-weight: 600;            /* semi-negrito */
+}
+
+.especie__foto-vazia .material-symbols-rounded {
+    font-size: 48px;  /* tamanho da letra (aumentar = letra maior) */
+}
+
+.especie__foto.sem-foto img {
+    display: none;  /* escondido */
+}
+
+.especie__foto.sem-foto .especie__foto-vazia {
+    display: flex;  /* itens lado a lado (flexbox) */
+}
+
+
+.especie__corpo {
+    display: flex;            /* itens lado a lado (flexbox) */
+    flex: 1;                  /* como o item cresce/encolhe */
+    flex-direction: column;   /* itens empilhados */
+    gap: 10px;                /* espaço entre os itens (aumentar = mais afastados) */
+    padding: 18px 20px 22px;  /* espaço DENTRO da caixa (aumentar = mais respiro) */
+    text-align: left;         /* texto à esquerda */
+}
+
+/* Zera as margens padrão do navegador: o espaço entre os textos vem só do "gap" acima. */
+.especie__corpo > * {
+    margin: 0;
+}
+
+.especie__nome {
+    font-family: var(--fonte-titulo);  /* fonte (tipo de letra) */
+    font-size: 1.4rem;                 /* tamanho da letra (aumentar = letra maior) */
+    font-weight: 800;                  /* extra-negrito */
+    color: var(--verde);               /* cor do texto */
+}
+
+.especie__cientifico {
+    margin-top: -6px;  /* cola o nome científico logo abaixo do nome popular */
+    font-size: 0.9rem;   /* tamanho da letra (aumentar = letra maior) */
+    font-style: italic;  /* letra inclinada */
+    color: #5b6b5f;      /* cor do texto */
+}
+
+.especie__selo {
+    align-self: flex-start;                /* alinhamento deste item */
+    padding: 4px 12px;                     /* espaço DENTRO da caixa (aumentar = mais respiro) */
+    font-size: 0.75rem;                    /* tamanho da letra (aumentar = letra maior) */
+    font-weight: 700;                      /* negrito */
+    letter-spacing: 0.04em;                /* espaço entre as letras */
+    text-transform: uppercase;             /* TUDO EM MAIÚSCULAS */
+    color: var(--verde-escuro);            /* cor do texto */
+    background: rgba(251, 178, 48, 0.25);  /* fundo (cor e/ou imagem) */
+    border: 1px solid var(--laranja);      /* borda (espessura, estilo e cor) */
+    border-radius: 999px;                  /* formato de pílula (bordas totalmente redondas) */
+}
+
+.especie__selo--alerta {
+    color: #7a1f12;         /* cor do texto */
+    background: #fbe3df;    /* fundo (cor e/ou imagem) */
+    border-color: #d9877c;  /* cor da borda */
+}
+
+.especie__texto {
+    font-size: 0.95rem;  /* tamanho da letra (aumentar = letra maior) */
+    line-height: 1.6;    /* altura da linha (aumentar = linhas mais afastadas) */
+    color: #25352a;      /* cor do texto */
+}
+
+.especie__onde {
+    margin-top: auto;                         /* empurra para o pé do cartão (alinha entre cartões da mesma linha) */
+    padding-top: 12px;                        /* espaço acima da linha divisória */
+    border-top: 1px solid rgba(22, 56, 8, 0.1); /* linha fina separando do texto */
+    font-size: 0.88rem;  /* tamanho da letra (aumentar = letra maior) */
+    line-height: 1.5;    /* altura da linha (aumentar = linhas mais afastadas) */
+    color: #5b6b5f;      /* cor do texto */
+}
+
+.especie__onde strong {
+    color: var(--verde-escuro);  /* cor do texto */
+}
+
+
+
+
+
+/* Faixa de preservação (pesque e solte). */
+.peixes-preservacao {
+    max-width: 1100px;         /* largura máxima */
+    margin: 60px auto 0;       /* espaço FORA da caixa */
+    padding: 32px;             /* espaço DENTRO da caixa (aumentar = mais respiro) */
+    text-align: center;        /* texto centralizado */
+    color: var(--branco);      /* cor do texto */
+    background: var(--verde);  /* fundo (cor e/ou imagem) */
+    border-radius: 18px;       /* cantos arredondados (aumentar = mais redondo) */
+}
+
+.peixes-preservacao h2 {
+    margin-bottom: 12px;               /* espaço fora, embaixo */
+    font-family: var(--fonte-titulo);  /* fonte (tipo de letra) */
+    font-size: 1.7rem;                 /* tamanho da letra (aumentar = letra maior) */
+    font-weight: 800;                  /* extra-negrito */
+    color: var(--ambar);               /* cor do texto */
+}
+
+.peixes-preservacao p {
+    max-width: 800px;                  /* largura máxima */
+    margin: 0 auto;                    /* centraliza a caixa na horizontal */
+    line-height: 1.6;                  /* altura da linha (aumentar = linhas mais afastadas) */
+    color: rgba(255, 255, 255, 0.92);  /* cor do texto */
+}
+
+@media (max-width: 800px) {
+    #peixes {
+        padding: 30px 16px 60px;  /* espaço DENTRO da caixa (aumentar = mais respiro) */
+    }
+
+    .bacia__corpo {
+        padding: 22px 20px 26px;  /* espaço DENTRO da caixa (aumentar = mais respiro) */
+    }
+}
+
+
+/* ==========================================================================
+   12. RODAPÉ
+   Fundo verde com ondas desenhadas em <svg> (dentro do próprio <footer>,
+   atrás do conteúdo). A mancha amarela do canto superior esquerdo usa a cor
+   do --ambar.
+   ========================================================================== */
+.rodape {
+    position: relative;                                                          /* referência para filhos "absolute" */
+    isolation: isolate;                                                          /* prende o z-index negativo das ondas DENTRO do rodapé */
+    overflow: hidden;                                                            /* corta as ondas que passam das bordas */
+    color: var(--branco);                                                        /* cor do texto */
+    font-family: var(--fonte-principal);                                         /* fonte (tipo de letra) */
+    background: linear-gradient(160deg, #24690f 0%, #1a4e0a 55%, #163808 100%);  /* fundo (cor e/ou imagem) */
+}
+
+/* Ondas decorativas: ficam atrás do conteúdo. */
+.rodape__decoracao {
+    position: absolute;    /* solto, posicionado dentro do pai */
+    left: 0;               /* distância da esquerda */
+    z-index: -1;           /* camada (número maior fica na frente) */
+    width: 100%;           /* largura (aumentar = mais largo) */
+    pointer-events: none;  /* não atrapalham cliques */
+}
+
+/* Peça de cima (mancha amarela) e peça de baixo (ondas verdes). Altura fixa:
+   em tela estreita elas só são cortadas, nunca deformadas. */
+.rodape__decoracao--cima {
+    top: 0;         /* distância do topo */
+    height: 260px;  /* altura (aumentar = mais alto) */
+}
+
+.rodape__decoracao--baixo {
+    bottom: 0;      /* distância da base */
+    height: 240px;  /* altura (aumentar = mais alto) */
+}
+
+.rodape__conteudo {
+    width: min(1200px, 90%);                  /* largura (aumentar = mais largo) */
+    margin: 0 auto;                           /* centraliza a caixa na horizontal */
+    padding: clamp(72px, 9vw, 120px) 0 28px;  /* topo, laterais, base */
+}
+
+/* ----- Parte de cima: 4 colunas no computador ----- */
+.rodape__principal {
+    display: grid;                                                                             /* itens em grade (linhas e colunas) */
+    grid-template-columns: auto minmax(220px, 1.3fr) minmax(130px, 0.7fr) minmax(200px, 1fr);  /* colunas da grade (quantas e de que tamanho) */
+    align-items: start;                                                                        /* alinhamento vertical dos itens */
+    gap: 40px clamp(24px, 4vw, 56px);                                                          /* espaço entre os itens (aumentar = mais afastados) */
+}
+
+/* ----- Coluna 1: marca ----- */
+.rodape__marca {
+    display: inline-flex;     /* flexbox que ocupa só o necessário */
+    flex-direction: column;   /* logo em cima, nome embaixo */
+    align-items: flex-start;  /* alinhamento vertical dos itens */
+    gap: 14px;                /* espaço entre os itens (aumentar = mais afastados) */
+    color: var(--branco);     /* cor do texto */
+    text-decoration: none;    /* sem sublinhado */
+}
+
+.rodape__logo {
+    width: 160px;         /* largura (aumentar = mais largo) */
+    max-width: 100%;      /* largura máxima */
+    height: auto;         /* altura (aumentar = mais alto) */
+    object-fit: contain;  /* foto inteira visível, sem cortar */
+}
+
+.rodape__marca-texto {
+    display: flex;           /* itens lado a lado (flexbox) */
+    flex-direction: column;  /* itens empilhados */
+    line-height: 1.05;       /* altura da linha (aumentar = linhas mais afastadas) */
+}
+
+.rodape__marca-topo {
+    font-size: 0.85rem;      /* tamanho da letra (aumentar = letra maior) */
+    font-weight: 500;        /* meio-negrito */
+    letter-spacing: 0.04em;  /* espaço entre as letras */
+}
+
+.rodape__marca-nome {
+    font-size: 1.7rem;  /* tamanho da letra (aumentar = letra maior) */
+    font-weight: 800;   /* extra-negrito */
+}
+
+/* ----- Coluna 2: apresentação (com linha vertical à esquerda) ----- */
+.rodape__sobre {
+    padding-left: clamp(20px, 3vw, 36px);              /* espaço interno, à esquerda */
+    border-left: 1px solid rgba(255, 255, 255, 0.22);  /* borda da esquerda */
+}
+
+.rodape__sobre-titulo {
+    margin: 0 0 12px;    /* espaço FORA da caixa */
+    font-size: 1.05rem;  /* tamanho da letra (aumentar = letra maior) */
+    font-weight: 700;    /* negrito */
+}
+
+.rodape__sobre p {
+    margin: 0 0 20px;                  /* espaço FORA da caixa */
+    max-width: 34ch;                   /* largura máxima */
+    font-size: 0.92rem;                /* tamanho da letra (aumentar = letra maior) */
+    line-height: 1.7;                  /* altura da linha (aumentar = linhas mais afastadas) */
+    color: rgba(255, 255, 255, 0.88);  /* cor do texto */
+}
+
+.rodape__botao {
+    display: inline-flex;      /* flexbox que ocupa só o necessário */
+    align-items: center;       /* itens centralizados na vertical */
+    gap: 8px;                  /* espaço entre os itens (aumentar = mais afastados) */
+    padding: 10px 20px;        /* espaço DENTRO da caixa (aumentar = mais respiro) */
+    border-radius: 8px;        /* cantos arredondados (aumentar = mais redondo) */
+    background: var(--ambar);  /* fundo (cor e/ou imagem) */
+    color: var(--tinta);       /* cor do texto */
+    font-size: 0.92rem;        /* tamanho da letra (aumentar = letra maior) */
+    font-weight: 700;          /* negrito */
+    text-decoration: none;     /* sem sublinhado */
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.rodape__botao .material-symbols-rounded {
+    font-size: 20px;  /* tamanho da letra (aumentar = letra maior) */
+}
+
+.rodape__botao:hover {
+    background: #ffc45c;          /* fundo (cor e/ou imagem) */
+    transform: translateY(-2px);  /* move, gira ou aumenta o elemento */
+}
+
+/* ----- Colunas 3 e 4 (Navegação e Siga-nos) ----- */
+.rodape__coluna-titulo {
+    display: flex;              /* itens lado a lado (flexbox) */
+    align-items: center;        /* itens centralizados na vertical */
+    gap: 8px;                   /* espaço entre os itens (aumentar = mais afastados) */
+    margin: 0 0 20px;           /* espaço FORA da caixa */
+    color: var(--ambar);        /* cor do texto */
+    font-size: 0.95rem;         /* tamanho da letra (aumentar = letra maior) */
+    font-weight: 700;           /* negrito */
+    letter-spacing: 0.06em;     /* espaço entre as letras */
+    text-transform: uppercase;  /* TUDO EM MAIÚSCULAS */
+}
+
+.rodape__coluna-titulo .material-symbols-rounded {
+    font-size: 24px;                    /* tamanho da letra (aumentar = letra maior) */
+    font-variation-settings: "FILL" 1;  /* ícone preenchido (não só o contorno) */
+}
+
+.rodape__lista {
+    display: grid;     /* itens em grade (linhas e colunas) */
+    gap: 12px;         /* espaço entre os itens (aumentar = mais afastados) */
+    margin: 0;         /* sem espaço fora */
+    padding: 0;        /* sem espaço dentro */
+    list-style: none;  /* sem bolinhas */
+}
+
+.rodape__lista a,
+.rodape__contato a {
+    color: inherit;               /* usa a cor do texto em volta */
+    text-decoration: none;        /* sem sublinhado */
+    transition: color 0.2s ease;  /* animação suave ao mudar */
+}
+
+.rodape__lista a {
+    font-size: 0.92rem;  /* tamanho da letra (aumentar = letra maior) */
+}
+
+.rodape__lista a:hover,
+.rodape__contato a:hover {
+    color: var(--ambar);         /* cor do texto */
+    text-decoration: underline;  /* sublinhado (none = sem sublinhado) */
+    text-underline-offset: 3px;  /* afasta o sublinhado do texto */
+}
+
+/* ----- Redes sociais ----- */
+.rodape__redes-texto {
+    margin: 0 0 18px;                  /* espaço FORA da caixa */
+    max-width: 26ch;                   /* largura máxima */
+    font-size: 0.92rem;                /* tamanho da letra (aumentar = letra maior) */
+    line-height: 1.7;                  /* altura da linha (aumentar = linhas mais afastadas) */
+    color: rgba(255, 255, 255, 0.88);  /* cor do texto */
+}
+
+.rodape__redes {
+    display: flex;     /* itens lado a lado (flexbox) */
+    gap: 12px;         /* espaço entre os itens (aumentar = mais afastados) */
+    margin: 0;         /* sem espaço fora */
+    padding: 0;        /* sem espaço dentro */
+    list-style: none;  /* sem bolinhas */
+}
+
+/* Botão redondo de cada rede. */
+.rodape__redes a {
+    display: grid;                          /* itens em grade (linhas e colunas) */
+    place-items: center;                    /* centraliza os itens (vertical e horizontal) */
+    width: 44px;                            /* largura (aumentar = mais largo) */
+    height: 44px;                           /* altura (aumentar = mais alto) */
+    border-radius: 50%;                     /* círculo perfeito */
+    background: rgba(255, 255, 255, 0.14);  /* fundo (cor e/ou imagem) */
+    color: var(--branco);                   /* cor do texto */
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.rodape__redes svg {
+    width: 22px;   /* largura (aumentar = mais largo) */
+    height: 22px;  /* altura (aumentar = mais alto) */
+}
+
+.rodape__redes a:hover {
+    background: var(--ambar);     /* fundo (cor e/ou imagem) */
+    color: var(--tinta);          /* cor do texto */
+    transform: translateY(-3px);  /* move, gira ou aumenta o elemento */
+}
+
+/* ----- Linha de baixo: contato e direitos autorais ----- */
+.rodape__base {
+    display: flex;                                    /* itens lado a lado (flexbox) */
+    flex-wrap: wrap;                                  /* itens quebram para a linha de baixo */
+    align-items: center;                              /* itens centralizados na vertical */
+    justify-content: space-between;                   /* itens espalhados, um em cada ponta */
+    gap: 24px 32px;                                   /* espaço entre os itens (aumentar = mais afastados) */
+    margin-top: clamp(40px, 5vw, 56px);               /* espaço fora, em cima */
+    padding-top: 28px;                                /* espaço interno, em cima */
+    border-top: 1px solid rgba(255, 255, 255, 0.22);  /* borda de cima */
+}
+
+.rodape__contato {
+    display: flex;                       /* itens lado a lado (flexbox) */
+    flex-wrap: wrap;                     /* itens quebram para a linha de baixo */
+    gap: 20px clamp(24px, 3.5vw, 48px);  /* espaço entre os itens (aumentar = mais afastados) */
+    margin: 0;                           /* sem espaço fora */
+    padding: 0;                          /* sem espaço dentro */
+    list-style: none;                    /* sem bolinhas */
+}
+
+.rodape__contato li {
+    display: flex;                     /* itens lado a lado (flexbox) */
+    align-items: center;               /* itens centralizados na vertical */
+    gap: 12px;                         /* espaço entre os itens (aumentar = mais afastados) */
+    font-size: 0.85rem;                /* tamanho da letra (aumentar = letra maior) */
+    line-height: 1.5;                  /* altura da linha (aumentar = linhas mais afastadas) */
+    color: rgba(255, 255, 255, 0.82);  /* cor do texto */
+}
+
+.rodape__contato strong {
+    display: block;        /* o título fica numa linha e o valor na de baixo */
+    color: var(--branco);  /* cor do texto */
+    font-weight: 700;      /* negrito */
+}
+
+/* Círculo com o ícone de cada contato. */
+.rodape__contato-icone {
+    display: grid;                          /* itens em grade (linhas e colunas) */
+    flex: none;                             /* não encolhe nem cresce */
+    place-items: center;                    /* centraliza os itens (vertical e horizontal) */
+    width: 42px;                            /* largura (aumentar = mais largo) */
+    height: 42px;                           /* altura (aumentar = mais alto) */
+    border-radius: 50%;                     /* círculo perfeito */
+    background: rgba(255, 255, 255, 0.14);  /* fundo (cor e/ou imagem) */
+    color: var(--branco);                   /* cor do texto */
+    font-size: 22px;                        /* tamanho da letra (aumentar = letra maior) */
+}
+
+.rodape__contato-icone svg {
+    width: 20px;   /* largura (aumentar = mais largo) */
+    height: 20px;  /* altura (aumentar = mais alto) */
+}
+
+.rodape__direitos {
+    margin: 0;                         /* sem espaço fora */
+    font-size: 0.85rem;                /* tamanho da letra (aumentar = letra maior) */
+    line-height: 1.6;                  /* altura da linha (aumentar = linhas mais afastadas) */
+    color: rgba(255, 255, 255, 0.82);  /* cor do texto */
+}
+
+/* ----- Tablet: 2 colunas ----- */
+@media (max-width: 960px) {
+    .rodape__principal {
+        grid-template-columns: 1fr 1fr;  /* colunas da grade (quantas e de que tamanho) */
+    }
+
+    .rodape__marca {
+        grid-column: 1 / -1;  /* a marca ocupa a linha toda */
+        flex-direction: row;  /* itens lado a lado */
+        align-items: center;  /* itens centralizados na vertical */
+    }
+
+    .rodape__sobre {
+        padding-left: 0;  /* espaço interno, à esquerda */
+        border-left: 0;   /* tira a linha vertical */
+    }
+}
+
+/* ----- Celular: tudo em uma coluna ----- */
+@media (max-width: 600px) {
+    .rodape__decoracao--cima {
+        height: 190px;  /* altura (aumentar = mais alto) */
+    }
+
+    .rodape__decoracao--baixo {
+        height: 200px;  /* altura (aumentar = mais alto) */
+    }
+
+    .rodape__principal {
+        grid-template-columns: 1fr;  /* colunas da grade (quantas e de que tamanho) */
+    }
+
+    .rodape__base,
+    .rodape__contato {
+        flex-direction: column;   /* itens empilhados */
+        align-items: flex-start;  /* alinhamento vertical dos itens */
+    }
+}
+
+
+/* Preferência por menos movimento: botões do rodapé sem animação. */
+@media (prefers-reduced-motion: reduce) {
+    .rodape__botao,
+    .rodape__redes a {
+        transition: none;
+        transform: none !important;
+    }
+}
+
 .sustentabilidade-banner {
     margin-top: 50px;
     padding: 35px;
