@@ -525,117 +525,36 @@ const REPOSITORIO_PADRAO = "";
 })();
 
 /* ===== 7) PEIXES (peixes.html) =====
-   Bacias, chips de espécies e guia das espécies vêm de peixes.json. */
+   Fotos dos peixes. Ordem: 1) foto local em img/peixes/<id>.jpg; 2) foto remota
+   (data-remoto), se existir; 3) ícone "Foto em breve". Os peixes ficam escritos no HTML. */
 (function () {
     "use strict";
 
-    const areaBacias = document.getElementById("peixes-bacias");
-    const listaEspecies = document.getElementById("peixes-especies");
-    if (!areaBacias || !listaEspecies) return;
+    document.querySelectorAll(".especie__foto img").forEach(function (img) {
+        const caixa = img.closest(".especie__foto");
+        let tentouRemoto = false;
 
-    const CORES_ICONE = ["verde", "laranja", "agua"];
-
-    function el(tag, classe, texto) {
-        const e = document.createElement(tag);
-        if (classe) e.className = classe;
-        if (texto) e.textContent = texto;
-        return e;
-    }
-
-    function icone(nome, classe) {
-        const s = el("span", "material-symbols-rounded" + (classe ? " " + classe : ""), nome);
-        s.setAttribute("aria-hidden", "true");
-        return s;
-    }
-
-    function montarBacia(bacia, i) {
-        const card = el("div", "bacia-card");
-        const img = el("img", "bacia-imagem-capa");
-        img.src = bacia.imagem;
-        img.alt = bacia.nome;
-        img.loading = "lazy";
-        card.appendChild(img);
-
-        const corpo = el("div", "bacia-corpo");
-        const cabecalho = el("div", "bacia-header");
-        const titulo = el("h2", "bacia-titulo");
-        titulo.append(icone(bacia.icone, "bacia-titulo__icone--" + CORES_ICONE[i % CORES_ICONE.length]), document.createTextNode(bacia.nome));
-        cabecalho.append(titulo, el("span", "bacia-count", bacia.especies.length + " Espécies Catalogadas"));
-        corpo.append(cabecalho, el("p", "bacia-subtexto", bacia.descricao));
-
-        const chips = el("ul", "tags-peixes");
-        bacia.especies.forEach(function (esp) {
-            const li = el("li", "tag-peixe");
-            const link = el("a", "tag-peixe__link");
-            link.href = "#" + esp.slug;
-            link.append(icone("set_meal", "tag-peixe__icone"), document.createTextNode(esp.nome));
-            li.appendChild(link);
-            chips.appendChild(li);
-        });
-        corpo.appendChild(chips);
-        card.appendChild(corpo);
-        return card;
-    }
-
-    function montarEspecie(esp) {
-        const li = el("li", "especie");
-        li.id = esp.slug;
-
-        const foto = el("div", "especie__foto");
-        if (esp.foto) {
-            const img = el("img", "especie__imagem");
-            img.src = esp.foto;
-            img.alt = esp.nome;
-            img.loading = "lazy";
-            foto.appendChild(img);
-        } else {
-            foto.append(icone("set_meal"), el("span", "", "Foto em breve"));
+        function falhou() {
+            const remoto = img.dataset.remoto;
+            if (remoto && !tentouRemoto) {
+                tentouRemoto = true;
+                img.src = remoto;
+            } else {
+                caixa.classList.add("sem-foto");
+            }
         }
 
-        const corpo = el("div", "especie__corpo");
-        corpo.appendChild(el("h3", "especie__nome", esp.nome));
-        if (esp.cientifico) corpo.appendChild(el("p", "especie__cientifico", esp.cientifico));
-        if (esp.selo) corpo.appendChild(el("p", "especie__selo", esp.selo));
-        if (esp.descricao) corpo.appendChild(el("p", "especie__descricao", esp.descricao));
-        if (esp.onde) {
-            const onde = el("p", "especie__onde");
-            onde.append(el("strong", "", "Onde ocorre:"), document.createTextNode(" " + esp.onde));
-            corpo.appendChild(onde);
+        // Quando a foto carrega, ela também vira o fundo desfocado do cartão.
+        function carregou() {
+            caixa.style.setProperty("--foto-fundo", 'url("' + (img.currentSrc || img.src) + '")');
         }
-        li.append(foto, corpo);
-        return li;
-    }
 
-    // Destaca a espécie do link (#piapara) e rola até ela
-    function destacar() {
-        listaEspecies.querySelectorAll(".especie--destaque").forEach(function (e) {
-            e.classList.remove("especie--destaque");
-        });
-        const alvo = location.hash ? document.getElementById(location.hash.slice(1)) : null;
-        if (alvo && listaEspecies.contains(alvo)) {
-            alvo.classList.add("especie--destaque");
-            alvo.scrollIntoView();
-        }
-    }
-
-    fetch(ARQUIVO_PEIXES, { cache: "no-cache" })
-        .then(function (resposta) {
-            if (!resposta.ok) throw new Error("HTTP " + resposta.status);
-            return resposta.json();
-        })
-        .then(function (dados) {
-            (dados.bacias || []).forEach(function (bacia, i) {
-                areaBacias.appendChild(montarBacia(bacia, i));
-            });
-            (dados.especies || []).forEach(function (esp) {
-                listaEspecies.appendChild(montarEspecie(esp));
-            });
-            destacar();
-            window.addEventListener("hashchange", destacar);
-        })
-        .catch(function () {
-            areaBacias.appendChild(el("p", "filtro__vazio", "Não foi possível carregar os peixes da região. Tente novamente em instantes."));
-        });
+        img.addEventListener("error", falhou);
+        img.addEventListener("load", carregou);
+        // Se o erro/carregamento aconteceu antes de este script rodar:
+        if (img.complete && img.naturalWidth === 0) falhou();
+        else if (img.complete) carregou();
+    });
 })();
 
 /* ===== 8) PAINEL ADMINISTRATIVO (admin.html) =====
