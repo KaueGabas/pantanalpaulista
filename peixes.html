@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#163808">
-    <title>Peixes Regionais por Bacia | Pantanal Paulista</title>
-    <meta name="description" content="Espécies de peixes presentes nos rios da Região Turística Pantanal Paulista, organizadas por bacia hidrográfica.">
+    <title>Peixes da Região | Pantanal Paulista</title>
+    <meta name="description" content="Peixes da Região Turística Pantanal Paulista: espécies por bacia hidrográfica e informações de cada peixe.">
 
     <link rel="icon" href="img/logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,108 +37,35 @@
         </div>
     </header>
 
-    <main class="pagina pagina--estreita">
-        <!-- Título e Introdução -->
+    <main class="pagina pagina--estreita" id="conteudo-principal">
+        <!-- Título e introdução -->
         <div class="pagina-intro pagina-intro--peixes">
-            <span class="material-symbols-rounded pagina-intro__icone" aria-hidden="true">phishing</span>
-            <h1 class="titulos">Peixes Regionais por Bacia Hidrográfica</h1>
+            <h1 class="titulos pagina-titulo">
+                <span class="material-symbols-rounded pagina-titulo__icone" aria-hidden="true">phishing</span>
+                Peixes da Região
+            </h1>
             <p class="pagina-intro__texto">
-                A Região Turística do Pantanal Paulista é privilegiada por grandes rios de águas cristalinas. Confira abaixo o levantamento oficial das espécies de peixes presentes em cada um dos nossos rios:
+                A Região Turística Pantanal Paulista é privilegiada por grandes rios de águas cristalinas. Confira o levantamento das espécies de peixes presentes em cada um dos nossos rios.
             </p>
         </div>
 
-        <!-- BACIA 1: Rio Paraná e Rio Tietê -->
-        <div class="bacia-card">
-            <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80" alt="Rio Paraná e Rio Tietê" class="bacia-imagem-capa" loading="lazy">
-            
-            <div class="bacia-corpo">
-                <div class="bacia-header">
-                    <h2 class="bacia-titulo">
-                        <span class="material-symbols-rounded bacia-titulo__icone--verde" aria-hidden="true">water</span>
-                        Rio Paraná e Rio Tietê
-                    </h2>
-                    <span class="bacia-count">14 Espécies Catalogadas</span>
-                </div>
-                <p class="bacia-subtexto">As principais bacias de navegação e pesca de grande porte da região concentram grande variedade de peixes nobres e de couro:</p>
-                <ul class="tags-peixes">
-                    <li class="tag-peixe"><span class="material-symbols-rounded tag-peixe__icone" aria-hidden="true">set_meal</span>Barbado</li>
-                    <li class="tag-peixe"><span class="material-symbols-rounded tag-peixe__icone" aria-hidden="true">set_meal</span>Corvina</li>
-                    <li class="tag-peixe"><span class="material-symbols-rounded tag-peixe__icone" aria-hidden="true">set_meal</span>Dourado</li>
-                    <li class="tag-peixe"><span class="material-symbols-rounded tag-peixe__icone" aria-hidden="true">set_meal</span>Lambaris</li>
-                    <li class="tag-peixe"><span class="material-symbols-rounded tag-peixe__icone" aria-hidden="true">set_meal</span>Mandi Guaçu</li>
-                    <li class="tag-peixe"><span class="material-symbols-rounded tag-peixe__icone" aria-hidden="true">set_meal</span>Pacu Caranha</li>
-                    <li class="tag-peixe"><span class="material-symbols-rounded tag-peixe__icone" aria-hidden="true">set_meal</span>Pacu-Prata</li>
-                    <li class="tag-peixe"><span class="material-symbols-rounded tag-peixe__icone" aria-hidden="true">set_meal</span>Piapara</li>
-                    <li class="tag-peixe"><span class="material-symbols-rounded tag-peixe__icone" aria-hidden="true">set_meal</span>Piau</li>
-                    <li class="tag-peixe"><span class="material-symbols-rounded tag-peixe__icone" aria-hidden="true">set_meal</span>Piracanjuba</li>
-                    <li class="tag-peixe"><span class="material-symbols-rounded tag-peixe__icone" aria-hidden="true">set_meal</span>Piranha</li>
-                    <li class="tag-peixe"><span class="material-symbols-rounded tag-peixe__icone" aria-hidden="true">set_meal</span>Porquinho</li>
-                    <li class="tag-peixe"><span class="material-symbols-rounded tag-peixe__icone" aria-hidden="true">set_meal</span>Tucunaré</li>
-                    <li class="tag-peixe"><span class="material-symbols-rounded tag-peixe__icone" aria-hidden="true">set_meal</span>Traíra</li>
-                </ul>
-            </div>
-        </div>
+        <!-- Bacias hidrográficas e suas espécies (montado a partir de peixes.json) -->
+        <div id="peixes-bacias"></div>
 
-        <!-- BACIA 2: Rio São José dos Dourados -->
-        <div class="bacia-card">
-            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80" alt="Rio São José dos Dourados" class="bacia-imagem-capa" loading="lazy">
-            
-            <div class="bacia-corpo">
-                <div class="bacia-header">
-                    <h2 class="bacia-titulo">
-                        <span class="material-symbols-rounded bacia-titulo__icone--laranja" aria-hidden="true">waves</span>
-                        Rio São José dos Dourados
-                    </h2>
-                    <span class="bacia-count">10 Espécies Catalogadas</span>
-                </div>
-                <p class="bacia-subtexto">Corredeiras límpidas e braços de rio perfeitos para a prática da pesca esportiva e ecoturismo:</p>
-                <ul class="tags-peixes">
-                    <li class="tag-peixe"><span class="material-symbols-rounded tag-peixe__icone" aria-hidden="true">set_meal</span>Corvina</li>
-                    <li class="tag-peixe"><span class="material-symbols-rounded tag-peixe__icone" aria-hidden="true">set_meal</span>Dourado Cachorro</li>
-                    <li class="tag-peixe"><span class="material-symbols-rounded tag-peixe__icone" aria-hidden="true">set_meal</span>Lambaris</li>
-                    <li class="tag-peixe"><span class="material-symbols-rounded tag-peixe__icone" aria-hidden="true">set_meal</span>Pacu Caranha</li>
-                    <li class="tag-peixe"><span class="material-symbols-rounded tag-peixe__icone" aria-hidden="true">set_meal</span>Pacu Prata</li>
-                    <li class="tag-peixe"><span class="material-symbols-rounded tag-peixe__icone" aria-hidden="true">set_meal</span>Piau</li>
-                    <li class="tag-peixe"><span class="material-symbols-rounded tag-peixe__icone" aria-hidden="true">set_meal</span>Porquinho</li>
-                    <li class="tag-peixe"><span class="material-symbols-rounded tag-peixe__icone" aria-hidden="true">set_meal</span>Tilápias</li>
-                    <li class="tag-peixe"><span class="material-symbols-rounded tag-peixe__icone" aria-hidden="true">set_meal</span>Tucunaré</li>
-                    <li class="tag-peixe"><span class="material-symbols-rounded tag-peixe__icone" aria-hidden="true">set_meal</span>Traíra</li>
-                </ul>
-            </div>
-        </div>
+        <!-- Guia das espécies (montado a partir de peixes.json) -->
+        <section class="guia" id="guia-especies" aria-labelledby="guia-titulo">
+            <h2 class="guia__titulo" id="guia-titulo">Guia das Espécies</h2>
+            <p class="guia__intro">
+                Resumo de cada peixe da região. Nomes populares mudam de rio para rio; quando uma espécie não pôde ser confirmada, isso está dito.
+            </p>
+            <ul class="especies" id="peixes-especies"></ul>
+        </section>
 
-        <!-- BACIA 3: Rio Grandinho e Rio Pântano -->
-        <div class="bacia-card">
-            <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1200&q=80" alt="Rio Grandinho e Rio Pântano" class="bacia-imagem-capa" loading="lazy">
-            
-            <div class="bacia-corpo">
-                <div class="bacia-header">
-                    <h2 class="bacia-titulo">
-                        <span class="material-symbols-rounded bacia-titulo__icone--agua" aria-hidden="true">sailing</span>
-                        Rio Grandinho e Rio Pântano
-                    </h2>
-                    <span class="bacia-count">9 Espécies Catalogadas</span>
-                </div>
-                <p class="bacia-subtexto">Afluentes preservados e calmos que alimentam a rica biodiversidade aquática da rota:</p>
-                <ul class="tags-peixes">
-                    <li class="tag-peixe"><span class="material-symbols-rounded tag-peixe__icone" aria-hidden="true">set_meal</span>Corvina</li>
-                    <li class="tag-peixe"><span class="material-symbols-rounded tag-peixe__icone" aria-hidden="true">set_meal</span>Dourado Cachorro</li>
-                    <li class="tag-peixe"><span class="material-symbols-rounded tag-peixe__icone" aria-hidden="true">set_meal</span>Pacu Prata</li>
-                    <li class="tag-peixe"><span class="material-symbols-rounded tag-peixe__icone" aria-hidden="true">set_meal</span>Piau</li>
-                    <li class="tag-peixe"><span class="material-symbols-rounded tag-peixe__icone" aria-hidden="true">set_meal</span>Piranha</li>
-                    <li class="tag-peixe"><span class="material-symbols-rounded tag-peixe__icone" aria-hidden="true">set_meal</span>Porquinho</li>
-                    <li class="tag-peixe"><span class="material-symbols-rounded tag-peixe__icone" aria-hidden="true">set_meal</span>Tilápias</li>
-                    <li class="tag-peixe"><span class="material-symbols-rounded tag-peixe__icone" aria-hidden="true">set_meal</span>Tucunaré</li>
-                    <li class="tag-peixe"><span class="material-symbols-rounded tag-peixe__icone" aria-hidden="true">set_meal</span>Traíra</li>
-                </ul>
-            </div>
-        </div>
-
-        <!-- Banner de Preservação -->
+        <!-- Pesca esportiva e preservação -->
         <div class="sustentabilidade-banner">
-            <h2>Pesca Esportiva & Preservação Ambiental</h2>
+            <h2>Pesca Esportiva &amp; Preservação Ambiental</h2>
             <p>
-                A prática da pesca no Pantanal Paulista incentiva a modalidade do <strong>"Pesque e Solte"</strong>, preservando a maturação das espécies nativas e mantendo viva a biodiversidade dos rios paulistas para os futuros visitantes.
+                A prática da pesca no Pantanal Paulista incentiva a modalidade do <strong>“Pesque e Solte”</strong>, preservando a maturação das espécies nativas e mantendo viva a biodiversidade dos rios paulistas para os futuros visitantes. Antes de pescar, confira os períodos de defeso (piracema), os tamanhos mínimos e as espécies protegidas junto aos órgãos ambientais.
             </p>
         </div>
     </main>
@@ -167,18 +94,18 @@
                         </span>
                     </a>
 
-                    <!-- Coluna 2: Informações do CIENSP -->
+                    <!-- Coluna 2: Apresentação -->
                     <div class="site-footer__about">
-                        <h2 class="site-footer__about-title">CIENSP</h2>
-                        <p id="display-endereco">
-                            Consórcio Intermunicipal do Extremo Noroeste Paulista. União de municípios para o desenvolvimento turístico e socioeconômico regional.
+                        <h2 class="site-footer__about-title">Descubra o Pantanal Paulista</h2>
+                        <p>
+                            Cidades do extremo noroeste paulista, onde os rios Tietê, Paraná e Aguapeí se encontram: pesca esportiva, praias de água doce, natureza preservada e cultura para toda a família.
                         </p>
                         <a class="site-footer__button" href="index.html#quem-somos">
                             Saiba mais <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
                         </a>
                     </div>
 
-                    <!-- Coluna 3: Links de Navegação + Botão Admin -->
+                    <!-- Coluna 3: Navegação -->
                     <nav class="site-footer__col" aria-labelledby="rodape-nav-titulo">
                         <h2 class="site-footer__col-title" id="rodape-nav-titulo">
                             <span class="material-symbols-rounded" aria-hidden="true">eco</span> Navegação
@@ -189,20 +116,16 @@
                             <li><a href="cidades.html">Cidades</a></li>
                             <li><a href="peixes.html">Peixes</a></li>
                             <li><a href="index.html#eventos">Eventos</a></li>
-                            <li class="site-footer__list-admin">
-                                <a class="site-footer__admin" href="admin.html">
-                                    <span class="material-symbols-rounded" aria-hidden="true">admin_panel_settings</span> Área Administrativa
-                                </a>
-                            </li>
+                            <li><a class="site-footer__admin" href="admin.html">Área administrativa (login)</a></li>
                         </ul>
                     </nav>
 
-                    <!-- Coluna 4: Ícones de Redes Sociais -->
+                    <!-- Coluna 4: Redes sociais -->
                     <div class="site-footer__col">
                         <h2 class="site-footer__col-title">
-                            <span class="material-symbols-rounded" aria-hidden="true">share</span> Redes Sociais
+                            <span class="material-symbols-rounded" aria-hidden="true">eco</span> Siga-nos
                         </h2>
-                        <p class="site-footer__social-text">Acompanhe nossas redes oficiais:</p>
+                        <p class="site-footer__social-text">Acompanhe nossas redes sociais e fique por dentro das novidades.</p>
                         <ul class="site-footer__social">
                             <li>
                                 <a id="link-instagram" href="https://www.instagram.com/rtpantanal/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @rtpantanal">
@@ -214,34 +137,35 @@
                                     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.6 21v-8h2.7l.4-3.2h-3.1V7.8c0-.9.3-1.5 1.6-1.5h1.7V3.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.3H7.7V13h2.7v8z"/></svg>
                                 </a>
                             </li>
-                            <li>
-                                <a href="#" aria-label="YouTube">
-                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.5 15.6V8.4l6.5 3.6-6.5 3.6z"/></svg>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="#" aria-label="X / Twitter">
-                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.2 2.3h3.3l-7.2 8.3 8.5 11.1h-6.7l-5.2-6.8-6 6.8H1.6l7.7-8.9L1.1 2.3h6.8l4.7 6.2 5.6-6.2zm-1.2 17.5h1.8L7.4 4.1H5.5l11.5 15.7z"/></svg>
-                                </a>
-                            </li>
                         </ul>
                     </div>
                 </div>
 
-                <!-- Linha Inferior: Contato e Copyright -->
+                <!-- Linha inferior: contato e direitos -->
                 <div class="site-footer__bottom">
                     <ul class="site-footer__contact">
                         <li>
+                            <span class="site-footer__contact-icon material-symbols-rounded" aria-hidden="true">location_on</span>
+                            <span><strong>Região Turística Pantanal Paulista</strong> Extremo noroeste de São Paulo • Brasil</span>
+                        </li>
+                        <li id="contato-telefone" hidden>
                             <span class="site-footer__contact-icon material-symbols-rounded" aria-hidden="true">call</span>
-                            <span><strong>Telefone:</strong> <span id="display-telefone">(18) 00000-0000</span></span>
+                            <span><strong>Telefone</strong> <span id="display-telefone"></span></span>
                         </li>
                         <li>
                             <span class="site-footer__contact-icon material-symbols-rounded" aria-hidden="true">mail</span>
-                            <span><strong>E-mail:</strong> <a href="#" id="display-email">exemplo@email.com</a></span>
+                            <span><strong>E-mail</strong> <a href="mailto:rtpantanalpaulista@gmail.com" id="display-email">rtpantanalpaulista@gmail.com</a></span>
+                        </li>
+                        <li>
+                            <span class="site-footer__contact-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg>
+                            </span>
+                            <span><strong>Instagram</strong> <a id="display-instagram" href="https://www.instagram.com/rtpantanal/" target="_blank" rel="noopener noreferrer">@rtpantanal</a></span>
                         </li>
                     </ul>
                     <p class="site-footer__copy">
-                        © <span id="rodape-ano">2026</span> Região Turística Pantanal Paulista & Consórcio CIENSP. Todos os direitos reservados.
+                        © <span id="rodape-ano">2026</span> Região Turística Pantanal Paulista.<br />
+                        Todos os direitos reservados.
                     </p>
                 </div>
             </div>
