@@ -20,6 +20,10 @@
         {
           "rotulo": "Lazer",
           "valor": "ATC & Igrejas"
+        },
+        {
+          "rotulo": "Teste",
+          "valor": "testeteste"
         }
       ],
       "destaques": [
