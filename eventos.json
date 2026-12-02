@@ -1,0 +1,59 @@
+{
+  "eventos": [
+    {
+      "categoria": "Pesca esportiva",
+      "imagem": "img/evento-tucunasud.jpg",
+      "alt": "Arte de divulgação do 3º Torneio de Pesca TucunaSud 2026, em Sud Mennucci",
+      "titulo": "3º TucunaSud 2026",
+      "data": "21 de novembro • largada às 7h30",
+      "local": "Sud Mennucci – SP",
+      "descricao": "Torneio de pesca ao tucunaré nos Quiosques Recanto das Águas, com competição feminina, troféus, prêmios em dinheiro e sorteios. Inscrição: R$ 350 até 20/11.",
+      "link": "https://www.instagram.com/visitesudmennucci/p/DfZi_dhpbbb/",
+      "textoLink": "Ver no Instagram"
+    },
+    {
+      "categoria": "Piracema",
+      "imagem": "img/evento-piracema.jpg",
+      "alt": "Arte da campanha Período de Piracema, de 1º de novembro a 28 de fevereiro",
+      "titulo": "Período de Piracema",
+      "data": "1º de novembro a 28 de fevereiro",
+      "local": "Toda a Região Pantanal Paulista",
+      "descricao": "Fase de reprodução dos peixes: a pesca fica sujeita às restrições da lei ambiental. Turistas e pescadores devem respeitar as regras e preservar os rios.",
+      "link": "https://www.instagram.com/rtpantanal/p/DfIV8imhkKg/",
+      "textoLink": "Ver no Instagram"
+    },
+    {
+      "categoria": "Feira",
+      "imagem": "img/evento-feira-valparaiso.jpg",
+      "alt": "Arte da Feira Itinerante Benedito da Silva \"Dito Pipoqueiro\", em Valparaíso",
+      "titulo": "Feira Itinerante Dito Pipoqueiro",
+      "data": "Domingo, 18 de outubro • 7h às 13h",
+      "local": "Praça Oscar de Arruda – Valparaíso",
+      "descricao": "Hortifrúti, alimentação, artesanato e produtos diversos, levando os feirantes para mais perto da população.",
+      "link": "https://www.instagram.com/cultura_esporte_vp/p/Dej3A-2jj_7/",
+      "textoLink": "Ver no Instagram"
+    },
+    {
+      "categoria": "Turismo",
+      "imagem": "img/evento-camara-tecnica.jpg",
+      "alt": "Representantes dos municípios na reunião da Câmara Técnica de Turismo",
+      "titulo": "Câmara Técnica de Turismo",
+      "data": "7 de outubro",
+      "local": "Região Turística Pantanal Paulista",
+      "descricao": "Representantes dos municípios discutiram a participação em feiras e eventos, o site oficial da região e o Plano Regional de Turismo.",
+      "link": "https://www.instagram.com/rtpantanal/p/DeNKpFwvY9O/",
+      "textoLink": "Ver no Instagram"
+    },
+    {
+      "categoria": "Concurso",
+      "imagem": "img/evento-miss-mister.jpg",
+      "alt": "Arte do Miss & Mister Turismo Sud Mennucci 2026",
+      "titulo": "Miss & Mister Turismo 2026",
+      "data": "Inscrições de 6 a 14 de outubro",
+      "local": "Sud Mennucci – SP",
+      "descricao": "Concurso para jovens de 16 a 26 anos de Sud Mennucci ou Bandeirantes D’Oeste, que celebra a beleza e o turismo da cidade.",
+      "link": "https://www.instagram.com/visitesudmennucci/p/DeK99U-J8yt/",
+      "textoLink": "Ver no Instagram"
+    }
+  ]
+}
