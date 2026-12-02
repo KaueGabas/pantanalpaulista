@@ -406,6 +406,75 @@ button:focus-visible {
     .qs-hero { grid-template-columns: 1fr; }
 }
 
+/* ===== CIENSP ===== */
+.ciensp { padding: 0 50px 10px; }
+
+.ciensp__cartao {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: clamp(20px, 4vw, 48px);
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: clamp(24px, 4vw, 40px);
+    border-top: 6px solid var(--laranja);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.ciensp__logo {
+    width: clamp(120px, 16vw, 200px);
+    height: auto;
+    border-radius: 50%;
+    background: var(--branco);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+.ciensp__texto { text-align: left; }
+
+.ciensp__titulo {
+    margin-bottom: 4px;
+    font-family: var(--fonte-titulo);
+    font-size: 1.8rem;
+    color: var(--verde);
+}
+
+.ciensp__subtitulo {
+    margin-bottom: 12px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--verde-escuro);
+}
+
+.ciensp__texto p { font-weight: 500; line-height: 1.7; color: #2c3a22; text-align: left; }
+
+.ciensp__selos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ciensp__selos li {
+    padding: 6px 14px;
+    border: 1px solid #c2dbc0;
+    border-radius: 20px;
+    background: #f0f4ee;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--verde);
+}
+
+@media (max-width: 800px) {
+    .ciensp { padding: 0 16px 10px; }
+    .ciensp__cartao { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+    .ciensp__texto, .ciensp__texto p { text-align: center; }
+    .ciensp__selos { justify-content: center; }
+}
+
 /* ===== CHAMADAS DA HOME (Municípios e Peixes) ===== */
 .chamadas { padding: 40px 50px 60px; }
 
@@ -808,6 +877,8 @@ button:focus-visible {
 }
 
 /* ===== EVENTOS (Carrossel) ===== */
+.eventos[hidden] { display: none; }
+
 section.eventos {
     --ev-fundo: #fff;
     --ev-titulo: var(--verde);
@@ -1041,7 +1112,7 @@ section.eventos {
 
 .site-footer__main {
     display: grid;
-    grid-template-columns: auto minmax(220px, 1.3fr) minmax(130px, 0.7fr) minmax(200px, 1fr);
+    grid-template-columns: auto minmax(220px, 1.3fr) minmax(170px, 0.8fr) minmax(200px, 1fr);
     align-items: start;
     gap: 40px clamp(24px, 4vw, 56px);
 }
@@ -1200,7 +1271,11 @@ section.eventos {
 
 .pagina-intro { margin-bottom: 30px; text-align: center; }
 
-.pagina-intro__icone { font-size: 64px; color: var(--verde); }
+.pagina-titulo__icone {
+    margin-right: 0.15em;
+    font-size: 0.85em;
+    vertical-align: -0.1em;
+}
 
 .pagina-intro__texto {
     max-width: 800px;
@@ -1211,7 +1286,6 @@ section.eventos {
 }
 
 .pagina-intro--peixes { margin-bottom: 45px; }
-.pagina-intro--peixes .pagina-intro__icone { font-size: 60px; }
 .pagina-intro--peixes .pagina-intro__texto {
     max-width: 750px;
     margin: 12px auto;
@@ -1334,7 +1408,9 @@ section.eventos {
     list-style: none;
 }
 
-.tag-peixe {
+.tag-peixe { display: block; }
+
+.tag-peixe__link {
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -1345,11 +1421,12 @@ section.eventos {
     font-size: 0.95rem;
     font-weight: 600;
     color: var(--verde);
-    cursor: default;
+    cursor: pointer;
+    text-decoration: none;
     transition: all 0.2s ease;
 }
 
-.tag-peixe:hover {
+.tag-peixe__link:hover {
     border-color: var(--laranja);
     background: var(--laranja);
     color: #111;
@@ -1357,6 +1434,104 @@ section.eventos {
 }
 
 .tag-peixe__icone { font-size: 18px; }
+
+/* ===== Guia das espécies ===== */
+.guia { margin-top: 50px; }
+
+.guia__titulo {
+    margin-bottom: 8px;
+    font-family: var(--fonte-titulo);
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    text-align: center;
+    text-transform: uppercase;
+    color: var(--verde);
+}
+
+.guia__intro {
+    max-width: 700px;
+    margin: 0 auto 28px;
+    text-align: center;
+    line-height: 1.6;
+    color: #3b4a2c;
+}
+
+.especies {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 22px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.especie {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    transition: box-shadow 0.2s ease, outline-color 0.2s ease;
+}
+
+.especie:target,
+.especie--destaque {
+    outline: 3px solid var(--laranja);
+    outline-offset: 2px;
+    box-shadow: 0 12px 30px rgba(249, 165, 26, 0.35);
+}
+
+.especie__foto {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    aspect-ratio: 16 / 10;
+    background: linear-gradient(135deg, #e6efe0, #cfe3c4);
+    color: #5b7a4b;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.especie__foto .material-symbols-rounded { font-size: 40px; }
+
+.especie__imagem {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.especie__corpo { display: flex; flex: 1; flex-direction: column; gap: 8px; padding: 18px 20px 20px; }
+
+.especie__nome {
+    margin: 0;
+    font-family: var(--fonte-titulo);
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--verde);
+}
+
+.especie__cientifico { margin: 0; font-size: 0.9rem; font-style: italic; color: #5a6b4d; }
+
+.especie__selo {
+    align-self: flex-start;
+    margin: 0;
+    padding: 4px 12px;
+    border: 1px solid var(--laranja);
+    border-radius: 20px;
+    background: #fdf5e6;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #b8730b;
+}
+
+.especie__descricao { margin: 0; font-size: 0.95rem; line-height: 1.6; color: #444; }
+.especie__onde { margin: auto 0 0; padding-top: 6px; font-size: 0.88rem; line-height: 1.5; color: #3b4a2c; }
 
 .sustentabilidade-banner {
     margin-top: 50px;
@@ -1382,18 +1557,9 @@ section.eventos {
     color: rgba(255, 255, 255, 0.9);
 }
 
-/* ===== Rodapé: link da área administrativa ===== */
-.site-footer__list-admin { margin-top: 8px; }
-
-.site-footer__list .site-footer__admin {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-weight: 600;
-    color: var(--ambar);
-}
-
-.site-footer__admin .material-symbols-rounded { font-size: 18px; }
+/* ===== Rodapé: detalhes ===== */
+.site-footer__list .site-footer__admin { font-weight: 700; color: var(--branco); }
+.site-footer__contact li[hidden] { display: none; }
 
 /* ==========================================================================
    PAINEL ADMINISTRATIVO (admin.html)
@@ -1499,4 +1665,106 @@ section.eventos {
 
 @media (max-width: 600px) {
     .admin-linha { grid-template-columns: 1fr; }
+}
+
+/* ===== Painel: abas e editor de eventos ===== */
+.admin-topo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+    margin-bottom: 16px;
+}
+
+.admin-card .admin-topo .admin-titulo { margin-bottom: 0; }
+
+.admin-abas {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #e5e5e5;
+}
+
+.admin-aba {
+    margin-bottom: -2px;
+    padding: 10px 20px;
+    border: 2px solid transparent;
+    border-bottom: 0;
+    border-radius: 10px 10px 0 0;
+    background: transparent;
+    font: inherit;
+    font-weight: 600;
+    color: #555;
+    cursor: pointer;
+}
+
+.admin-aba:hover { background: #f6f0e2; }
+
+.admin-aba[aria-selected="true"] {
+    border-color: #e5e5e5;
+    background: #fff;
+    color: var(--verde);
+    box-shadow: 0 2px 0 #fff;
+}
+
+.admin-aba:focus-visible { outline: 3px solid var(--ambar); outline-offset: 2px; }
+
+.admin-acoes--topo { margin-top: 20px; }
+
+.admin-evento {
+    margin-bottom: 18px;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background: #fafafa;
+}
+
+.admin-evento__cab {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    margin-bottom: 12px;
+}
+
+.admin-evento__nome { color: var(--verde); }
+
+.admin-evento__foto {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    margin-bottom: 12px;
+}
+
+.admin-evento__preview,
+.admin-evento__sem-foto {
+    width: 90px;
+    height: 120px;
+    border-radius: 8px;
+}
+
+.admin-evento__preview { object-fit: cover; background: #eee; }
+
+.admin-evento__sem-foto {
+    display: grid;
+    place-items: center;
+    border: 1px dashed #bbb;
+    background: #f1f1f1;
+    font-size: 0.8rem;
+    color: #777;
+}
+
+.admin-evento__preview[hidden],
+.admin-evento__sem-foto[hidden],
+.admin-evento__remover-foto[hidden] { display: none; }
+
+.admin-evento__campos { display: grid; gap: 10px; }
+.admin-evento__campo span { display: block; margin-bottom: 4px; font-size: 0.9rem; font-weight: 600; color: var(--verde); }
+.admin-card .admin-evento__descricao { height: 90px; }
+
+@media (max-width: 600px) {
+    .admin-aba { padding: 10px 12px; font-size: 0.95rem; }
 }
