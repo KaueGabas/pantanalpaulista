@@ -91,15 +91,9 @@
                             </a>
                         </li>
                         <li class="main-navigation__item">
-                            <a class="main-navigation__link" href="cidades.html">
-                                <span class="main-navigation__icon material-symbols-rounded" aria-hidden="true">map</span>
-                                <span class="main-navigation__text">Cidades</span>
-                            </a>
-                        </li>
-                        <li class="main-navigation__item">
-                            <a class="main-navigation__link" href="peixes.html">
-                                <span class="main-navigation__icon material-symbols-rounded" aria-hidden="true">phishing</span>
-                                <span class="main-navigation__text">Peixes</span>
+                            <a class="main-navigation__link" href="#explorar">
+                                <span class="main-navigation__icon material-symbols-rounded" aria-hidden="true">explore</span>
+                                <span class="main-navigation__text">Cidades e Peixes</span>
                             </a>
                         </li>
                         <li class="main-navigation__item">
@@ -174,9 +168,32 @@
             </section>
 
             <!-- =================================================================
+                 2.1) CIENSP
+                 ================================================================= -->
+            <section class="content-section ciensp" id="ciensp" aria-labelledby="ciensp-title">
+                <div class="secao-container">
+                    <div class="ciensp__cartao">
+                        <img class="ciensp__logo" src="img/ciensp.png" alt="Logotipo do CIENSP" width="200" height="200" loading="lazy" />
+                        <div class="ciensp__texto">
+                            <h2 class="ciensp__titulo" id="ciensp-title">CIENSP</h2>
+                            <p class="ciensp__subtitulo">Consórcio Intermunicipal do Extremo Noroeste Paulista</p>
+                            <p>
+                                A Região Turística Pantanal Paulista reúne 14 municípios integrantes do CIENSP, unidos pelo turismo regional e pelo desenvolvimento turístico e socioeconômico da região.
+                            </p>
+                            <ul class="ciensp__selos">
+                                <li>14 municípios integrantes</li>
+                                <li>Turismo regional</li>
+                                <li>Desenvolvimento socioeconômico</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =================================================================
                  3) CHAMADAS PARA PÁGINAS SEPARADAS (MUNICÍPIOS & GUIA DE PEIXES)
                  ================================================================= -->
-            <section class="content-section chamadas">
+            <section class="content-section chamadas" id="explorar" aria-label="Municípios e guia de peixes">
                 <div class="chamadas__grade">
                     <!-- Card para Cidades -->
                     <div class="chamada">
@@ -239,7 +256,7 @@
             <div class="site-footer__container">
                 <div class="site-footer__main">
                     <!-- Coluna 1: Logo -->
-                    <a class="site-footer__brand" href="#inicio" aria-label="Pantanal Paulista - voltar ao início">
+                    <a class="site-footer__brand" href="index.html#inicio" aria-label="Pantanal Paulista - voltar ao início">
                         <img class="site-footer__logo" src="img/logo.png" alt="" width="160" height="160" />
                         <span class="site-footer__brand-text">
                             <span class="site-footer__brand-top">Região Turística</span>
@@ -247,42 +264,38 @@
                         </span>
                     </a>
 
-                    <!-- Coluna 2: Informações do CIENSP -->
+                    <!-- Coluna 2: Apresentação -->
                     <div class="site-footer__about">
-                        <h2 class="site-footer__about-title">CIENSP</h2>
-                        <p id="display-endereco">
-                            Consórcio Intermunicipal do Extremo Noroeste Paulista. União de municípios para o desenvolvimento turístico e socioeconômico regional.
+                        <h2 class="site-footer__about-title">Descubra o Pantanal Paulista</h2>
+                        <p>
+                            Cidades do extremo noroeste paulista, onde os rios Tietê, Paraná e Aguapeí se encontram: pesca esportiva, praias de água doce, natureza preservada e cultura para toda a família.
                         </p>
-                        <a class="site-footer__button" href="#quem-somos">
+                        <a class="site-footer__button" href="index.html#quem-somos">
                             Saiba mais <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
                         </a>
                     </div>
 
-                    <!-- Coluna 3: Links de Navegação + Botão Admin -->
+                    <!-- Coluna 3: Navegação -->
                     <nav class="site-footer__col" aria-labelledby="rodape-nav-titulo">
                         <h2 class="site-footer__col-title" id="rodape-nav-titulo">
                             <span class="material-symbols-rounded" aria-hidden="true">eco</span> Navegação
                         </h2>
                         <ul class="site-footer__list">
-                            <li><a href="#inicio">Início</a></li>
-                            <li><a href="#quem-somos">Quem somos</a></li>
+                            <li><a href="index.html#inicio">Início</a></li>
+                            <li><a href="index.html#quem-somos">Quem somos</a></li>
                             <li><a href="cidades.html">Cidades</a></li>
                             <li><a href="peixes.html">Peixes</a></li>
-                            <li><a href="#eventos">Eventos</a></li>
-                            <li class="site-footer__list-admin">
-                                <a class="site-footer__admin" href="admin.html">
-                                    <span class="material-symbols-rounded" aria-hidden="true">admin_panel_settings</span> Área Administrativa
-                                </a>
-                            </li>
+                            <li><a href="index.html#eventos">Eventos</a></li>
+                            <li><a class="site-footer__admin" href="admin.html">Área administrativa (login)</a></li>
                         </ul>
                     </nav>
 
-                    <!-- Coluna 4: Ícones de Redes Sociais -->
+                    <!-- Coluna 4: Redes sociais -->
                     <div class="site-footer__col">
                         <h2 class="site-footer__col-title">
-                            <span class="material-symbols-rounded" aria-hidden="true">share</span> Redes Sociais
+                            <span class="material-symbols-rounded" aria-hidden="true">eco</span> Siga-nos
                         </h2>
-                        <p class="site-footer__social-text">Acompanhe nossas redes oficiais:</p>
+                        <p class="site-footer__social-text">Acompanhe nossas redes sociais e fique por dentro das novidades.</p>
                         <ul class="site-footer__social">
                             <li>
                                 <a id="link-instagram" href="https://www.instagram.com/rtpantanal/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @rtpantanal">
@@ -294,34 +307,35 @@
                                     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.6 21v-8h2.7l.4-3.2h-3.1V7.8c0-.9.3-1.5 1.6-1.5h1.7V3.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.3H7.7V13h2.7v8z"/></svg>
                                 </a>
                             </li>
-                            <li>
-                                <a href="#" aria-label="YouTube">
-                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.5 15.6V8.4l6.5 3.6-6.5 3.6z"/></svg>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="#" aria-label="X / Twitter">
-                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.2 2.3h3.3l-7.2 8.3 8.5 11.1h-6.7l-5.2-6.8-6 6.8H1.6l7.7-8.9L1.1 2.3h6.8l4.7 6.2 5.6-6.2zm-1.2 17.5h1.8L7.4 4.1H5.5l11.5 15.7z"/></svg>
-                                </a>
-                            </li>
                         </ul>
                     </div>
                 </div>
 
-                <!-- Linha Inferior: Contato e Copyright -->
+                <!-- Linha inferior: contato e direitos -->
                 <div class="site-footer__bottom">
                     <ul class="site-footer__contact">
                         <li>
+                            <span class="site-footer__contact-icon material-symbols-rounded" aria-hidden="true">location_on</span>
+                            <span><strong>Região Turística Pantanal Paulista</strong> Extremo noroeste de São Paulo • Brasil</span>
+                        </li>
+                        <li id="contato-telefone" hidden>
                             <span class="site-footer__contact-icon material-symbols-rounded" aria-hidden="true">call</span>
-                            <span><strong>Telefone:</strong> <span id="display-telefone">(18) 00000-0000</span></span>
+                            <span><strong>Telefone</strong> <span id="display-telefone"></span></span>
                         </li>
                         <li>
                             <span class="site-footer__contact-icon material-symbols-rounded" aria-hidden="true">mail</span>
-                            <span><strong>E-mail:</strong> <a href="#" id="display-email">exemplo@email.com</a></span>
+                            <span><strong>E-mail</strong> <a href="mailto:rtpantanalpaulista@gmail.com" id="display-email">rtpantanalpaulista@gmail.com</a></span>
+                        </li>
+                        <li>
+                            <span class="site-footer__contact-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg>
+                            </span>
+                            <span><strong>Instagram</strong> <a id="display-instagram" href="https://www.instagram.com/rtpantanal/" target="_blank" rel="noopener noreferrer">@rtpantanal</a></span>
                         </li>
                     </ul>
                     <p class="site-footer__copy">
-                        © <span id="rodape-ano">2026</span> Região Turística Pantanal Paulista & Consórcio CIENSP. Todos os direitos reservados.
+                        © <span id="rodape-ano">2026</span> Região Turística Pantanal Paulista.<br />
+                        Todos os direitos reservados.
                     </p>
                 </div>
             </div>
