@@ -1,15 +1,17 @@
 /* ==========================================================================
    JAVASCRIPT.JS - COMPORTAMENTOS DO SITE
-   1) Cabeçalho e menu   2) Carrossel de eventos
+   1) Cabeçalho e menu   2) Carrossel de eventos (eventos.json)
    3) Filtro de cidades  4) Ano do rodapé
    5) Contatos (dados.json)   6) Detalhes das cidades (cidades.json)
-   7) Painel administrativo
+   7) Peixes (peixes.json)    8) Painel administrativo
    ========================================================================== */
 
 /* ===== CONFIGURAÇÃO ===== */
-// Arquivos (na raiz do repositório) onde o painel salva o conteúdo editável.
+// Arquivos (na raiz do repositório) com o conteúdo editável do site.
 const ARQUIVO_DADOS = "dados.json"; // contatos do rodapé
-const ARQUIVO_CIDADES = "cidades.json"; // conteúdo das 12 cidades
+const ARQUIVO_CIDADES = "cidades.json"; // conteúdo das cidades
+const ARQUIVO_EVENTOS = "eventos.json"; // eventos do carrossel
+const ARQUIVO_PEIXES = "peixes.json"; // bacias e espécies de peixes
 // Opcional: preencha "usuario/repositorio" para o painel já vir preenchido.
 const REPOSITORIO_PADRAO = "";
 
@@ -51,69 +53,6 @@ const REPOSITORIO_PADRAO = "";
 /* ===== 2) CARROSSEL DE EVENTOS ===== */
 (function () {
     "use strict";
-
-    const EVENTOS = [
-        {
-            categoria: "Pesca esportiva",
-            imagem: "img/evento-tucunasud.jpg",
-            alt: "Arte de divulgação do 3º Torneio de Pesca TucunaSud 2026, em Sud Mennucci",
-            titulo: "3º TucunaSud 2026",
-            data: "21 de novembro • largada às 7h30",
-            local: "Sud Mennucci – SP",
-            descricao:
-                "Torneio de pesca ao tucunaré nos Quiosques Recanto das Águas, com competição feminina, troféus, prêmios em dinheiro e sorteios. Inscrição: R$ 350 até 20/11.",
-            link: "https://www.instagram.com/visitesudmennucci/p/DfZi_dhpbbb/",
-            textoLink: "Ver no Instagram",
-        },
-        {
-            categoria: "Piracema",
-            imagem: "img/evento-piracema.jpg",
-            alt: "Arte da campanha Período de Piracema, de 1º de novembro a 28 de fevereiro",
-            titulo: "Período de Piracema",
-            data: "1º de novembro a 28 de fevereiro",
-            local: "Toda a Região Pantanal Paulista",
-            descricao:
-                "Fase de reprodução dos peixes: a pesca fica sujeita às restrições da lei ambiental. Turistas e pescadores devem respeitar as regras e preservar os rios.",
-            link: "https://www.instagram.com/rtpantanal/p/DfIV8imhkKg/",
-            textoLink: "Ver no Instagram",
-        },
-        {
-            categoria: "Feira",
-            imagem: "img/evento-feira-valparaiso.jpg",
-            alt: 'Arte da Feira Itinerante Benedito da Silva "Dito Pipoqueiro", em Valparaíso',
-            titulo: "Feira Itinerante Dito Pipoqueiro",
-            data: "Domingo, 18 de outubro • 7h às 13h",
-            local: "Praça Oscar de Arruda – Valparaíso",
-            descricao:
-                "Hortifrúti, alimentação, artesanato e produtos diversos, levando os feirantes para mais perto da população.",
-            link: "https://www.instagram.com/cultura_esporte_vp/p/Dej3A-2jj_7/",
-            textoLink: "Ver no Instagram",
-        },
-        {
-            categoria: "Turismo",
-            imagem: "img/evento-camara-tecnica.jpg",
-            alt: "Representantes dos municípios na reunião da Câmara Técnica de Turismo",
-            titulo: "Câmara Técnica de Turismo",
-            data: "7 de outubro",
-            local: "Região Turística Pantanal Paulista",
-            descricao:
-                "Representantes dos municípios discutiram a participação em feiras e eventos, o site oficial da região e o Plano Regional de Turismo.",
-            link: "https://www.instagram.com/rtpantanal/p/DeNKpFwvY9O/",
-            textoLink: "Ver no Instagram",
-        },
-        {
-            categoria: "Concurso",
-            imagem: "img/evento-miss-mister.jpg",
-            alt: "Arte do Miss & Mister Turismo Sud Mennucci 2026",
-            titulo: "Miss & Mister Turismo 2026",
-            data: "Inscrições de 6 a 14 de outubro",
-            local: "Sud Mennucci – SP",
-            descricao:
-                "Concurso para jovens de 16 a 26 anos de Sud Mennucci ou Bandeirantes D’Oeste, que celebra a beleza e o turismo da cidade.",
-            link: "https://www.instagram.com/visitesudmennucci/p/DeK99U-J8yt/",
-            textoLink: "Ver no Instagram",
-        },
-    ];
 
     const secao = document.getElementById("eventos");
     const trilho = document.getElementById("eventos-trilho");
@@ -192,10 +131,15 @@ const REPOSITORIO_PADRAO = "";
         return li;
     }
 
-    EVENTOS.forEach(function (ev, i) {
-        trilho.appendChild(criarCard(ev, i));
-    });
-    const originais = Array.from(trilho.children);
+    let originais = [];
+
+    function iniciar(eventos) {
+        eventos.forEach(function (ev, i) {
+            trilho.appendChild(criarCard(ev, i));
+        });
+        originais = Array.from(trilho.children);
+        montar();
+    }
 
     function copiar(lista) {
         lista.forEach(function (li) {
@@ -274,7 +218,23 @@ const REPOSITORIO_PADRAO = "";
         clearTimeout(espera);
         espera = setTimeout(montar, 200);
     });
-    montar();
+
+    // Os eventos vêm de eventos.json; sem eles, a seção fica oculta
+    fetch(ARQUIVO_EVENTOS, { cache: "no-cache" })
+        .then(function (resposta) {
+            if (!resposta.ok) throw new Error("HTTP " + resposta.status);
+            return resposta.json();
+        })
+        .then(function (dados) {
+            const eventos = (dados.eventos || []).filter(function (ev) {
+                return ev && ev.titulo;
+            });
+            if (eventos.length) iniciar(eventos);
+            else secao.hidden = true;
+        })
+        .catch(function () {
+            secao.hidden = true;
+        });
 })();
 
 /* ===== 3) FILTRO DE CIDADES (cidades.html) ===== */
@@ -346,7 +306,11 @@ const REPOSITORIO_PADRAO = "";
     }
 
     function aplicarContato(contato) {
-        definirTexto("display-telefone", contato.telefone);
+        if (contato.telefone) {
+            definirTexto("display-telefone", contato.telefone);
+            const itemTelefone = document.getElementById("contato-telefone");
+            if (itemTelefone) itemTelefone.hidden = false;
+        }
 
         const email = definirTexto("display-email", contato.email);
         if (email && contato.email) email.href = "mailto:" + contato.email;
@@ -360,6 +324,14 @@ const REPOSITORIO_PADRAO = "";
             const usuario = somenteUsuario(rede[2]);
             if (alvo && usuario) alvo.href = rede[1] + usuario + "/";
         });
+
+        // Instagram da linha inferior do rodapé: mostra o @ e aponta para o mesmo perfil
+        const usuarioInsta = somenteUsuario(contato.instagram);
+        const textoInsta = document.getElementById("display-instagram");
+        if (textoInsta && usuarioInsta) {
+            textoInsta.textContent = "@" + usuarioInsta;
+            textoInsta.href = "https://www.instagram.com/" + usuarioInsta + "/";
+        }
     }
 
     fetch(ARQUIVO_DADOS, { cache: "no-cache" })
@@ -552,35 +524,152 @@ const REPOSITORIO_PADRAO = "";
         });
 })();
 
-/* ===== 7) PAINEL ADMINISTRATIVO (admin.html) =====
-   Não há servidor nem banco de dados: o painel grava dados.json (contatos) e
-   cidades.json (conteúdo das cidades) direto no repositório do GitHub, pela API
-   do GitHub e com um token de acesso. Cada salvamento vira um commit e o GitHub
-   Pages republica o site. */
+/* ===== 7) PEIXES (peixes.html) =====
+   Bacias, chips de espécies e guia das espécies vêm de peixes.json. */
+(function () {
+    "use strict";
+
+    const areaBacias = document.getElementById("peixes-bacias");
+    const listaEspecies = document.getElementById("peixes-especies");
+    if (!areaBacias || !listaEspecies) return;
+
+    const CORES_ICONE = ["verde", "laranja", "agua"];
+
+    function el(tag, classe, texto) {
+        const e = document.createElement(tag);
+        if (classe) e.className = classe;
+        if (texto) e.textContent = texto;
+        return e;
+    }
+
+    function icone(nome, classe) {
+        const s = el("span", "material-symbols-rounded" + (classe ? " " + classe : ""), nome);
+        s.setAttribute("aria-hidden", "true");
+        return s;
+    }
+
+    function montarBacia(bacia, i) {
+        const card = el("div", "bacia-card");
+        const img = el("img", "bacia-imagem-capa");
+        img.src = bacia.imagem;
+        img.alt = bacia.nome;
+        img.loading = "lazy";
+        card.appendChild(img);
+
+        const corpo = el("div", "bacia-corpo");
+        const cabecalho = el("div", "bacia-header");
+        const titulo = el("h2", "bacia-titulo");
+        titulo.append(icone(bacia.icone, "bacia-titulo__icone--" + CORES_ICONE[i % CORES_ICONE.length]), document.createTextNode(bacia.nome));
+        cabecalho.append(titulo, el("span", "bacia-count", bacia.especies.length + " Espécies Catalogadas"));
+        corpo.append(cabecalho, el("p", "bacia-subtexto", bacia.descricao));
+
+        const chips = el("ul", "tags-peixes");
+        bacia.especies.forEach(function (esp) {
+            const li = el("li", "tag-peixe");
+            const link = el("a", "tag-peixe__link");
+            link.href = "#" + esp.slug;
+            link.append(icone("set_meal", "tag-peixe__icone"), document.createTextNode(esp.nome));
+            li.appendChild(link);
+            chips.appendChild(li);
+        });
+        corpo.appendChild(chips);
+        card.appendChild(corpo);
+        return card;
+    }
+
+    function montarEspecie(esp) {
+        const li = el("li", "especie");
+        li.id = esp.slug;
+
+        const foto = el("div", "especie__foto");
+        if (esp.foto) {
+            const img = el("img", "especie__imagem");
+            img.src = esp.foto;
+            img.alt = esp.nome;
+            img.loading = "lazy";
+            foto.appendChild(img);
+        } else {
+            foto.append(icone("set_meal"), el("span", "", "Foto em breve"));
+        }
+
+        const corpo = el("div", "especie__corpo");
+        corpo.appendChild(el("h3", "especie__nome", esp.nome));
+        if (esp.cientifico) corpo.appendChild(el("p", "especie__cientifico", esp.cientifico));
+        if (esp.selo) corpo.appendChild(el("p", "especie__selo", esp.selo));
+        if (esp.descricao) corpo.appendChild(el("p", "especie__descricao", esp.descricao));
+        if (esp.onde) {
+            const onde = el("p", "especie__onde");
+            onde.append(el("strong", "", "Onde ocorre:"), document.createTextNode(" " + esp.onde));
+            corpo.appendChild(onde);
+        }
+        li.append(foto, corpo);
+        return li;
+    }
+
+    // Destaca a espécie do link (#piapara) e rola até ela
+    function destacar() {
+        listaEspecies.querySelectorAll(".especie--destaque").forEach(function (e) {
+            e.classList.remove("especie--destaque");
+        });
+        const alvo = location.hash ? document.getElementById(location.hash.slice(1)) : null;
+        if (alvo && listaEspecies.contains(alvo)) {
+            alvo.classList.add("especie--destaque");
+            alvo.scrollIntoView();
+        }
+    }
+
+    fetch(ARQUIVO_PEIXES, { cache: "no-cache" })
+        .then(function (resposta) {
+            if (!resposta.ok) throw new Error("HTTP " + resposta.status);
+            return resposta.json();
+        })
+        .then(function (dados) {
+            (dados.bacias || []).forEach(function (bacia, i) {
+                areaBacias.appendChild(montarBacia(bacia, i));
+            });
+            (dados.especies || []).forEach(function (esp) {
+                listaEspecies.appendChild(montarEspecie(esp));
+            });
+            destacar();
+            window.addEventListener("hashchange", destacar);
+        })
+        .catch(function () {
+            areaBacias.appendChild(el("p", "filtro__vazio", "Não foi possível carregar os peixes da região. Tente novamente em instantes."));
+        });
+})();
+
+/* ===== 8) PAINEL ADMINISTRATIVO (admin.html) =====
+   Não há servidor nem banco de dados: o painel grava os arquivos de conteúdo
+   (dados.json, cidades.json e eventos.json) e as fotos dos eventos direto no
+   repositório do GitHub, pela API do GitHub e com um token de acesso. Cada
+   salvamento vira um commit e o GitHub Pages republica o site. */
 (function () {
     "use strict";
 
     const formLogin = document.getElementById("form-login");
-    const formEdicao = document.getElementById("form-edicao");
-    if (!formLogin || !formEdicao) return;
+    const boxPainel = document.getElementById("box-painel");
+    if (!formLogin || !boxPainel) return;
 
     const API = "https://api.github.com";
+    const PASTA_FOTOS = "img/eventos/";
+    const LADO_MAXIMO_FOTO = 1400; // px
     const campo = function (id) {
         return document.getElementById(id);
     };
 
+    // Arquivos editados pelo painel. "obrigatorio": sem ele o painel não abre.
+    const ARQUIVOS = {
+        contato: { nome: ARQUIVO_DADOS, obrigatorio: false },
+        cidades: { nome: ARQUIVO_CIDADES, obrigatorio: true },
+        eventos: { nome: ARQUIVO_EVENTOS, obrigatorio: true },
+    };
+
     // Tudo fica só em memória (nada em localStorage/cookies); recarregar a página descarta o token.
-    // arquivos.<nome>: { sha, dados (objeto de trabalho), original (JSON salvo por último) }
+    // arquivos.<tipo>: { sha, dados (objeto de trabalho), original (JSON salvo por último) }
     const estado = vazio();
 
     function vazio() {
-        return {
-            repo: "",
-            token: "",
-            branch: "",
-            cidadeAtual: "",
-            arquivos: { contato: null, cidades: null },
-        };
+        return { repo: "", token: "", branch: "", cidadeAtual: "", arquivos: {} };
     }
 
     /* ---------- utilidades ---------- */
@@ -599,8 +688,34 @@ const REPOSITORIO_PADRAO = "";
         }));
     }
 
+    function blobParaBase64(blob) {
+        return new Promise(function (resolve, reject) {
+            const leitor = new FileReader();
+            leitor.onload = function () {
+                resolve(String(leitor.result).split(",")[1]);
+            };
+            leitor.onerror = function () {
+                reject(new Error("Não foi possível ler a imagem."));
+            };
+            leitor.readAsDataURL(blob);
+        });
+    }
+
     function serializar(objeto) {
         return JSON.stringify(objeto, null, 2) + "\n";
+    }
+
+    function slug(texto) {
+        const base = String(texto || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+            .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40);
+        return base || "evento";
+    }
+
+    function el(tag, classe, texto) {
+        const e = document.createElement(tag);
+        if (classe) e.className = classe;
+        if (texto) e.textContent = texto;
+        return e;
     }
 
     function github(caminho, opcoes) {
@@ -614,23 +729,45 @@ const REPOSITORIO_PADRAO = "";
         return fetch(API + caminho, { method: config.method || "GET", headers: cabecalhos, body: config.body });
     }
 
-    function mostrarMensagem(id, texto) {
-        ["login-erro", "edit-sucesso", "edit-erro"].forEach(function (outro) {
-            campo(outro).textContent = outro === id ? texto : "";
-        });
+    // Mensagens: login usa #login-erro; cada aba usa #<aba>-sucesso e #<aba>-erro
+    function mensagemLogin(texto) {
+        campo("login-erro").textContent = texto;
+    }
+
+    function mensagem(aba, tipo, texto) {
+        campo(aba + "-sucesso").textContent = tipo === "sucesso" ? texto : "";
+        campo(aba + "-erro").textContent = tipo === "erro" ? texto : "";
     }
 
     function alternarTelas(logado) {
         campo("box-login").classList.toggle("oculto", logado);
-        campo("box-painel").classList.toggle("oculto", !logado);
+        boxPainel.classList.toggle("oculto", !logado);
     }
 
-    function el(tag, classe, texto) {
-        const e = document.createElement(tag);
-        if (classe) e.className = classe;
-        if (texto) e.textContent = texto;
-        return e;
+    /* ---------- abas ---------- */
+    const abas = Array.from(boxPainel.querySelectorAll("[role='tab']"));
+
+    function selecionarAba(aba, comFoco) {
+        abas.forEach(function (outra) {
+            const ativa = outra === aba;
+            outra.setAttribute("aria-selected", String(ativa));
+            outra.tabIndex = ativa ? 0 : -1;
+            campo(outra.getAttribute("aria-controls")).hidden = !ativa;
+        });
+        if (comFoco) aba.focus();
     }
+
+    abas.forEach(function (aba, i) {
+        aba.addEventListener("click", function () {
+            selecionarAba(aba, false);
+        });
+        aba.addEventListener("keydown", function (evento) {
+            const destinos = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: abas.length - 1 };
+            if (!(evento.key in destinos)) return;
+            evento.preventDefault();
+            selecionarAba(abas[(destinos[evento.key] + abas.length) % abas.length], true);
+        });
+    });
 
     /* ---------- construtores de campos repetíveis ---------- */
     function campoTexto(classe, valor, placeholder) {
@@ -671,6 +808,28 @@ const REPOSITORIO_PADRAO = "";
         });
     }
 
+    /* ---------- aba CONTATO ---------- */
+    function preencherContato(contato) {
+        campo("edit-telefone").value = contato.telefone || "";
+        campo("edit-email").value = contato.email || "";
+        campo("edit-instagram").value = contato.instagram || "";
+        campo("edit-facebook").value = contato.facebook || "";
+    }
+
+    function lerContato() {
+        const contato = {
+            telefone: campo("edit-telefone").value.trim(),
+            email: campo("edit-email").value.trim(),
+            instagram: campo("edit-instagram").value.trim(),
+            facebook: campo("edit-facebook").value.trim(),
+        };
+        Object.keys(contato).forEach(function (chave) {
+            if (!contato[chave]) delete contato[chave];
+        });
+        return contato;
+    }
+
+    /* ---------- aba CIDADES ---------- */
     function adicionarDestaque(destaque) {
         const item = el("div", "admin-destaque");
         const nome = campoTexto("admin-destaque__nome", destaque.nome, "Nome do atrativo");
@@ -710,10 +869,9 @@ const REPOSITORIO_PADRAO = "";
         });
     }
 
-    /* ---------- formulário da cidade ---------- */
-    function preencherCidade(slug) {
-        const cidade = estado.arquivos.cidades.dados.cidades[slug] || {};
-        estado.cidadeAtual = slug;
+    function preencherCidade(slugCidade) {
+        const cidade = estado.arquivos.cidades.dados.cidades[slugCidade] || {};
+        estado.cidadeAtual = slugCidade;
 
         campo("edit-cidade-nome").value = cidade.nome || "";
         campo("edit-cidade-slogan").value = cidade.slogan || "";
@@ -752,24 +910,172 @@ const REPOSITORIO_PADRAO = "";
         estado.arquivos.cidades.dados.cidades[estado.cidadeAtual] = lerCidade();
     }
 
-    function lerContato() {
-        const contato = {
-            telefone: campo("edit-telefone").value.trim(),
-            email: campo("edit-email").value.trim(),
-            instagram: campo("edit-instagram").value.trim(),
-            facebook: campo("edit-facebook").value.trim(),
-        };
-        Object.keys(contato).forEach(function (chave) {
-            if (!contato[chave]) delete contato[chave];
-        });
-        return contato;
+    /* ---------- aba EVENTOS ---------- */
+    function rotuloComCampo(texto, elementoCampo) {
+        const rotulo = el("label", "admin-evento__campo");
+        rotulo.append(el("span", "", texto), elementoCampo);
+        return rotulo;
     }
 
-    function preencherContato(contato) {
-        campo("edit-telefone").value = contato.telefone || "";
-        campo("edit-email").value = contato.email || "";
-        campo("edit-instagram").value = contato.instagram || "";
-        campo("edit-facebook").value = contato.facebook || "";
+    function textarea(classe, valor) {
+        const t = el("textarea", classe);
+        t.value = valor || "";
+        return t;
+    }
+
+    function atualizarPreview(item) {
+        const img = item.querySelector(".admin-evento__preview");
+        const vazio = item.querySelector(".admin-evento__sem-foto");
+        const origem = item.fotoPrevia || item.dataset.imagem || "";
+        img.hidden = !origem;
+        vazio.hidden = !!origem;
+        if (origem) img.src = origem;
+        item.querySelector(".admin-evento__remover-foto").hidden = !origem;
+    }
+
+    // Reduz a foto (lado maior = LADO_MAXIMO_FOTO) e converte para JPEG
+    function prepararFoto(arquivo) {
+        return new Promise(function (resolve, reject) {
+            const url = URL.createObjectURL(arquivo);
+            const img = new Image();
+            img.onload = function () {
+                URL.revokeObjectURL(url);
+                const escala = Math.min(1, LADO_MAXIMO_FOTO / Math.max(img.naturalWidth, img.naturalHeight));
+                const tela = document.createElement("canvas");
+                tela.width = Math.max(1, Math.round(img.naturalWidth * escala));
+                tela.height = Math.max(1, Math.round(img.naturalHeight * escala));
+                const contexto = tela.getContext("2d");
+                contexto.fillStyle = "#fff";
+                contexto.fillRect(0, 0, tela.width, tela.height);
+                contexto.drawImage(img, 0, 0, tela.width, tela.height);
+                tela.toBlob(function (blob) {
+                    if (blob) resolve(blob);
+                    else reject(new Error("Não foi possível processar a foto."));
+                }, "image/jpeg", 0.85);
+            };
+            img.onerror = function () {
+                URL.revokeObjectURL(url);
+                reject(new Error("O arquivo escolhido não é uma imagem válida."));
+            };
+            img.src = url;
+        });
+    }
+
+    function adicionarEvento(ev) {
+        const item = el("div", "admin-evento");
+        item.dataset.imagem = ev.imagem || "";
+        item.fotoNova = null; // foto escolhida, ainda não enviada
+        item.fotoPrevia = "";
+
+        const cabecalho = el("div", "admin-evento__cab");
+        const nomeCab = el("strong", "admin-evento__nome", ev.titulo || "Novo evento");
+        const controles = el("div", "admin-acoes");
+        controles.append(
+            botao("↑ Subir", "btn-salvar--neutro", function () {
+                const anterior = item.previousElementSibling;
+                if (anterior) anterior.before(item);
+            }),
+            botao("↓ Descer", "btn-salvar--neutro", function () {
+                const proximo = item.nextElementSibling;
+                if (proximo) proximo.after(item);
+            }),
+            botao("Remover evento", "btn-salvar--neutro", function () {
+                item.remove();
+            })
+        );
+        cabecalho.append(nomeCab, controles);
+
+        // Foto
+        const foto = el("div", "admin-evento__foto");
+        const preview = el("img", "admin-evento__preview");
+        preview.alt = "Prévia da foto do evento";
+        const semFoto = el("div", "admin-evento__sem-foto", "Sem foto");
+        const entrada = el("input", "admin-evento__arquivo");
+        entrada.type = "file";
+        entrada.accept = "image/*";
+        entrada.setAttribute("aria-label", "Escolher foto do evento");
+        const removerFoto = botao("Remover foto", "btn-salvar--neutro admin-evento__remover-foto", function () {
+            item.fotoNova = null;
+            if (item.fotoPrevia) URL.revokeObjectURL(item.fotoPrevia);
+            item.fotoPrevia = "";
+            item.dataset.imagem = "";
+            entrada.value = "";
+            atualizarPreview(item);
+        });
+        entrada.addEventListener("change", async function () {
+            const arquivo = entrada.files && entrada.files[0];
+            if (!arquivo) return;
+            try {
+                const blob = await prepararFoto(arquivo);
+                if (item.fotoPrevia) URL.revokeObjectURL(item.fotoPrevia);
+                item.fotoNova = blob;
+                item.fotoPrevia = URL.createObjectURL(blob);
+                atualizarPreview(item);
+                mensagem("eventos", "", "");
+            } catch (erro) {
+                entrada.value = "";
+                mensagem("eventos", "erro", erro.message);
+            }
+        });
+        foto.append(preview, semFoto, entrada, removerFoto);
+
+        // Campos de texto
+        const titulo = campoTexto("ev-titulo", ev.titulo, "");
+        titulo.addEventListener("input", function () {
+            nomeCab.textContent = titulo.value.trim() || "Novo evento";
+        });
+        const campos = el("div", "admin-evento__campos");
+        campos.append(
+            rotuloComCampo("Categoria (ex.: Pesca esportiva)", campoTexto("ev-categoria", ev.categoria, "")),
+            rotuloComCampo("Título", titulo),
+            rotuloComCampo("Data e horário", campoTexto("ev-data", ev.data, "")),
+            rotuloComCampo("Local", campoTexto("ev-local", ev.local, "")),
+            rotuloComCampo("Descrição", textarea("ev-descricao admin-evento__descricao", ev.descricao)),
+            rotuloComCampo("Link de redirecionamento (https://…)", campoTexto("ev-link", ev.link, "")),
+            rotuloComCampo("Texto do link (ex.: Ver no Instagram)", campoTexto("ev-texto-link", ev.textoLink, "")),
+            rotuloComCampo("Texto alternativo da foto (para acessibilidade)", campoTexto("ev-alt", ev.alt, ""))
+        );
+
+        item.append(cabecalho, foto, campos);
+        campo("lista-eventos").appendChild(item);
+        atualizarPreview(item);
+    }
+
+    function preencherEventos(eventos) {
+        campo("lista-eventos").textContent = "";
+        eventos.forEach(adicionarEvento);
+    }
+
+    function lerEvento(item) {
+        const valor = function (classe) {
+            return item.querySelector("." + classe).value.trim();
+        };
+        const ev = {
+            categoria: valor("ev-categoria"),
+            imagem: item.dataset.imagem,
+            alt: valor("ev-alt"),
+            titulo: valor("ev-titulo"),
+            data: valor("ev-data"),
+            local: valor("ev-local"),
+            descricao: valor("ev-descricao"),
+            link: valor("ev-link"),
+            textoLink: valor("ev-texto-link"),
+        };
+        return ev.titulo ? ev : null;
+    }
+
+    async function enviarFoto(blob, titulo) {
+        const caminho = PASTA_FOTOS + slug(titulo) + "-" + Date.now() + ".jpg";
+        const resposta = await github("/repos/" + estado.repo + "/contents/" + caminho, {
+            method: "PUT",
+            body: JSON.stringify({
+                message: "Adiciona foto de evento pelo painel administrativo",
+                content: await blobParaBase64(blob),
+                branch: estado.branch,
+            }),
+        });
+        if (!resposta.ok) throw new Error("Não foi possível enviar a foto (erro " + resposta.status + ").");
+        return caminho;
     }
 
     /* ---------- leitura e gravação no GitHub ---------- */
@@ -810,15 +1116,76 @@ const REPOSITORIO_PADRAO = "";
         return (await resposta.json()).content.sha;
     }
 
-    /* ---------- entrar ---------- */
+    // Grava o arquivo do tipo informado, se algo mudou. Retorna true quando gravou.
+    async function gravarSeMudou(tipo) {
+        const arquivo = estado.arquivos[tipo];
+        if (serializar(arquivo.dados) === arquivo.original) return false;
+        arquivo.sha = await gravarArquivo(ARQUIVOS[tipo].nome, arquivo.dados, arquivo.sha);
+        arquivo.original = serializar(arquivo.dados);
+        return true;
+    }
+
+    // Executa o salvamento de uma aba com bloqueio do botão e mensagens padronizadas
+    async function salvarAba(aba, formulario, preparar) {
+        mensagem(aba, "", "");
+        const botaoSalvar = formulario.querySelector("button[type='submit']");
+        botaoSalvar.disabled = true;
+        try {
+            const mudou = await preparar();
+            mensagem(aba, "sucesso", mudou
+                ? "Alterações salvas! O site é atualizado em cerca de 1 minuto."
+                : "Nenhuma alteração para salvar.");
+        } catch (erro) {
+            mensagem(aba, "erro", erro.message || "Falha ao salvar.");
+        } finally {
+            botaoSalvar.disabled = false;
+        }
+    }
+
+    async function salvarContato(evento) {
+        evento.preventDefault();
+        await salvarAba("contato", campo("form-contato"), function () {
+            estado.arquivos.contato.dados.contato = lerContato();
+            return gravarSeMudou("contato");
+        });
+    }
+
+    async function salvarCidades(evento) {
+        evento.preventDefault();
+        await salvarAba("cidades", campo("form-cidades"), function () {
+            guardarCidadeAtual();
+            return gravarSeMudou("cidades");
+        });
+    }
+
+    async function salvarEventos(evento) {
+        evento.preventDefault();
+        await salvarAba("eventos", campo("form-eventos"), async function () {
+            const eventos = [];
+            for (const item of Array.from(campo("lista-eventos").children)) {
+                const ev = lerEvento(item);
+                if (!ev) continue;
+                if (item.fotoNova) {
+                    ev.imagem = await enviarFoto(item.fotoNova, ev.titulo);
+                    item.dataset.imagem = ev.imagem;
+                    item.fotoNova = null;
+                }
+                eventos.push(ev);
+            }
+            estado.arquivos.eventos.dados.eventos = eventos;
+            return gravarSeMudou("eventos");
+        });
+    }
+
+    /* ---------- entrar e sair ---------- */
     async function entrar(evento) {
         evento.preventDefault();
-        mostrarMensagem("login-erro", "");
+        mensagemLogin("");
 
         const repo = campo("admin-repo").value.trim().replace(/^https?:\/\/github\.com\//, "").replace(/\.git$/, "").replace(/\/$/, "");
         const token = campo("admin-token").value.trim();
         if (!/^[\w.\-]+\/[\w.\-]+$/.test(repo)) {
-            mostrarMensagem("login-erro", "Informe o repositório no formato usuario/repositorio.");
+            mensagemLogin("Informe o repositório no formato usuario/repositorio.");
             return;
         }
 
@@ -839,74 +1206,57 @@ const REPOSITORIO_PADRAO = "";
             }
             estado.branch = info.default_branch;
 
-            const contato = await lerArquivo(ARQUIVO_DADOS);
-            const cidades = await lerArquivo(ARQUIVO_CIDADES);
-            if (!cidades) throw new Error(ARQUIVO_CIDADES + " não foi encontrado no repositório. Envie esse arquivo junto com o site.");
+            const leituras = {};
+            for (const tipo of Object.keys(ARQUIVOS)) {
+                leituras[tipo] = await lerArquivo(ARQUIVOS[tipo].nome);
+                if (!leituras[tipo] && ARQUIVOS[tipo].obrigatorio) {
+                    throw new Error(ARQUIVOS[tipo].nome + " não foi encontrado no repositório. Envie esse arquivo junto com o site.");
+                }
+            }
 
-            const dadosContato = { contato: (contato && contato.dados.contato) || {} };
-            estado.arquivos.contato = { sha: contato ? contato.sha : null, dados: dadosContato, original: serializar(dadosContato) };
-            const dadosCidades = { cidades: cidades.dados.cidades || {} };
-            estado.arquivos.cidades = { sha: cidades.sha, dados: dadosCidades, original: serializar(dadosCidades) };
+            const dadosContato = { contato: (leituras.contato && leituras.contato.dados.contato) || {} };
+            const dadosCidades = { cidades: leituras.cidades.dados.cidades || {} };
+            const dadosEventos = { eventos: leituras.eventos.dados.eventos || [] };
+            estado.arquivos = {
+                contato: { sha: leituras.contato ? leituras.contato.sha : null, dados: dadosContato, original: serializar(dadosContato) },
+                cidades: { sha: leituras.cidades.sha, dados: dadosCidades, original: serializar(dadosCidades) },
+                eventos: { sha: leituras.eventos.sha, dados: dadosEventos, original: serializar(dadosEventos) },
+            };
 
             campo("admin-token").value = "";
             preencherContato(dadosContato.contato);
             preencherCidade(campo("select-cidade").value);
+            preencherEventos(dadosEventos.eventos);
+            selecionarAba(abas[0], false);
             alternarTelas(true);
         } catch (erro) {
             Object.assign(estado, vazio());
-            mostrarMensagem("login-erro", erro.message || "Falha ao entrar.");
+            mensagemLogin(erro.message || "Falha ao entrar.");
         } finally {
             botaoEntrar.disabled = false;
         }
     }
 
-    /* ---------- salvar ---------- */
-    async function salvar(evento) {
-        evento.preventDefault();
-        mostrarMensagem("edit-sucesso", "");
-
-        guardarCidadeAtual();
-        estado.arquivos.contato.dados.contato = lerContato();
-
-        const nomes = { contato: ARQUIVO_DADOS, cidades: ARQUIVO_CIDADES };
-        const pendentes = Object.keys(nomes).filter(function (chave) {
-            return serializar(estado.arquivos[chave].dados) !== estado.arquivos[chave].original;
-        });
-        if (!pendentes.length) {
-            mostrarMensagem("edit-sucesso", "Nenhuma alteração para salvar.");
-            return;
-        }
-
-        const botaoSalvar = formEdicao.querySelector("button[type='submit']");
-        botaoSalvar.disabled = true;
-        try {
-            for (const chave of pendentes) {
-                const arquivo = estado.arquivos[chave];
-                arquivo.sha = await gravarArquivo(nomes[chave], arquivo.dados, arquivo.sha);
-                arquivo.original = serializar(arquivo.dados);
-            }
-            mostrarMensagem("edit-sucesso", "Alterações salvas! O site é atualizado em cerca de 1 minuto.");
-        } catch (erro) {
-            mostrarMensagem("edit-erro", erro.message || "Falha ao salvar.");
-        } finally {
-            botaoSalvar.disabled = false;
-        }
-    }
-
     function sair() {
         Object.assign(estado, vazio());
-        formEdicao.reset();
+        ["form-contato", "form-cidades", "form-eventos"].forEach(function (id) {
+            campo(id).reset();
+        });
+        campo("lista-eventos").textContent = "";
         formLogin.reset();
         campo("admin-repo").value = REPOSITORIO_PADRAO;
-        mostrarMensagem("login-erro", "");
+        mensagemLogin("");
         alternarTelas(false);
     }
 
-    /* ---------- eventos ---------- */
+    /* ---------- eventos da página ---------- */
     campo("admin-repo").value = REPOSITORIO_PADRAO;
     formLogin.addEventListener("submit", entrar);
-    formEdicao.addEventListener("submit", salvar);
+    campo("form-contato").addEventListener("submit", salvarContato);
+    campo("form-cidades").addEventListener("submit", salvarCidades);
+    campo("form-eventos").addEventListener("submit", salvarEventos);
     campo("btn-logout").addEventListener("click", sair);
+
     campo("select-cidade").addEventListener("change", function (evento) {
         guardarCidadeAtual();
         preencherCidade(evento.target.value);
@@ -919,5 +1269,10 @@ const REPOSITORIO_PADRAO = "";
     });
     campo("btn-add-contato").addEventListener("click", function () {
         adicionarLinha(campo("lista-contato"), {}, "Rótulo (ex.: Telefone)", "Valor");
+    });
+    campo("btn-add-evento").addEventListener("click", function () {
+        adicionarEvento({});
+        const itens = campo("lista-eventos").children;
+        itens[itens.length - 1].querySelector(".ev-titulo").focus();
     });
 })();
