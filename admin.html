@@ -36,12 +36,27 @@
 
         <!-- PAINEL DE EDIÇÃO -->
         <div id="box-painel" class="oculto">
-            <h2 class="titulos admin-titulo">Edição de Conteúdo</h2>
-            
-            <form id="form-edicao">
-                <h3>Contatos da Região Turística</h3>
-                <hr>
-                <div class="form-group">
+            <div class="admin-topo">
+                <h2 class="titulos admin-titulo">Edição de Conteúdo</h2>
+                <div class="admin-acoes">
+                    <a href="index.html" class="btn-salvar btn-salvar--neutro btn-mini">Ir para o Site</a>
+                    <button type="button" id="btn-logout" class="btn-salvar btn-salvar--neutro btn-mini">Sair</button>
+                </div>
+            </div>
+
+            <!-- Abas -->
+            <div class="admin-abas" role="tablist" aria-label="Seções do painel">
+                <button type="button" role="tab" id="aba-contato" class="admin-aba" aria-selected="true" aria-controls="painel-contato">Contato</button>
+                <button type="button" role="tab" id="aba-cidades" class="admin-aba" aria-selected="false" aria-controls="painel-cidades" tabindex="-1">Cidades</button>
+                <button type="button" role="tab" id="aba-eventos" class="admin-aba" aria-selected="false" aria-controls="painel-eventos" tabindex="-1">Eventos</button>
+            </div>
+
+            <!-- ABA: CONTATO -->
+            <section role="tabpanel" id="painel-contato" class="admin-painel" aria-labelledby="aba-contato">
+                <form id="form-contato">
+                    <h3>Contatos da Região Turística</h3>
+                    <hr>
+                    <div class="form-group">
                     <label for="edit-telefone">Telefone de Contato:</label>
                     <input type="text" id="edit-telefone" placeholder="(18) 00000-0000">
                 </div>
@@ -57,10 +72,20 @@
                     <label for="edit-facebook">Facebook (página):</label>
                     <input type="text" id="edit-facebook" placeholder="rtpantanalpaulista" autocomplete="off">
                 </div>
+                    <div class="admin-acoes">
+                        <button type="submit" class="btn-salvar">Salvar Contato</button>
+                    </div>
+                    <div id="contato-sucesso" class="mensagem mensagem--sucesso" role="status"></div>
+                    <div id="contato-erro" class="mensagem mensagem--erro" role="alert"></div>
+                </form>
+            </section>
 
-                <h3 class="admin-subtitulo--espaco">Editar Conteúdo das Cidades</h3>
-                <hr>
-                <div class="form-group">
+            <!-- ABA: CIDADES -->
+            <section role="tabpanel" id="painel-cidades" class="admin-painel" aria-labelledby="aba-cidades" hidden>
+                <form id="form-cidades">
+                    <h3>Conteúdo das Cidades</h3>
+                    <hr>
+                    <div class="form-group">
                     <label for="select-cidade">Selecione o Município:</label>
                     <select id="select-cidade">
                         <option value="andradina">Andradina</option>
@@ -124,16 +149,29 @@
                     <label for="edit-cidade-mapa">Local do mapa:</label>
                     <input type="text" id="edit-cidade-mapa" autocomplete="off" placeholder="Ex.: Pereira Barreto,SP,Brasil">
                 </div>
+                    <div class="admin-acoes">
+                        <button type="submit" class="btn-salvar">Salvar Cidades</button>
+                    </div>
+                    <div id="cidades-sucesso" class="mensagem mensagem--sucesso" role="status"></div>
+                    <div id="cidades-erro" class="mensagem mensagem--erro" role="alert"></div>
+                </form>
+            </section>
 
-                <div class="admin-acoes">
-                    <button type="submit" class="btn-salvar">Salvar Alterações</button>
-                    <button type="button" id="btn-logout" class="btn-salvar btn-salvar--neutro">Sair</button>
-                    <a href="index.html" class="btn-salvar btn-salvar--neutro btn-voltar-site">Ir para o Site</a>
-                </div>
-            </form>
-
-            <div id="edit-sucesso" class="mensagem mensagem--sucesso" role="status"></div>
-            <div id="edit-erro" class="mensagem mensagem--erro" role="alert"></div>
+            <!-- ABA: EVENTOS (carrossel da página inicial) -->
+            <section role="tabpanel" id="painel-eventos" class="admin-painel" aria-labelledby="aba-eventos" hidden>
+                <form id="form-eventos">
+                    <h3>Eventos do Carrossel</h3>
+                    <hr>
+                    <p class="dica-campo">Os eventos aparecem no carrossel da página inicial, na ordem desta lista. Ao escolher uma foto, ela é reduzida automaticamente e enviada para o repositório ao salvar.</p>
+                    <div id="lista-eventos"></div>
+                    <button type="button" id="btn-add-evento" class="btn-salvar btn-salvar--neutro btn-mini">+ Adicionar evento</button>
+                    <div class="admin-acoes admin-acoes--topo">
+                        <button type="submit" class="btn-salvar">Salvar Eventos</button>
+                    </div>
+                    <div id="eventos-sucesso" class="mensagem mensagem--sucesso" role="status"></div>
+                    <div id="eventos-erro" class="mensagem mensagem--erro" role="alert"></div>
+                </form>
+            </section>
         </div>
     </div>
 
